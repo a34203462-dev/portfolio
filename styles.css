@@ -235,7 +235,7 @@ img { display: block; }
   .tarot__card { width: 116.726px; height: 195.696px; border-width: 3px; border-radius: 20px; }
   .tarot__card > img { border-radius: 20px; }
   .tarot__position .tarot__caption { font-size: 12px; line-height: 16px; padding: 12px 16px; }
-  .about__personal-copy { width: min(283px, calc(100% - 40px)); margin-top: 92.887px; }
+  .about__personal-copy { width: min(283px, calc(100% - 40px)); margin-top: 63.887px; }
   .photos { width: 199.944px; height: 86.003px; margin-top: 38px; }
   .photos__position--gym { width: 85.893px; height: 85.893px; top: .11px; }
   .photos__position--sketch { width: 82.611px; height: 82.611px; left: 58.772px; }
@@ -244,7 +244,7 @@ img { display: block; }
   .photos__card > img, .photos__crop { border-radius: 28px; }
   .photos__gym { left: 2.06%; }
   .photos__sketch { left: 5.89%; }
-  .footer { width: min(334px, calc(100% - 58px)); margin-top: 71.997px; padding-bottom: 60px; }
+  .footer { width: min(334px, calc(100% - 58px)); margin-top: 100.997px; padding-bottom: 60px; }
   .footer__title { font-size: clamp(38px, calc((100vw - 58px) * .1497), 50px); }
   .footer__dog { left: 4.18em; top: 0; width: 1.7em; height: 1.28em; }
   .footer__links { margin-top: 40px; align-items: center; gap: 66px; }
