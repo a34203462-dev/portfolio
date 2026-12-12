@@ -202,7 +202,7 @@ img { display: block; }
   .site-header:not(.is-compact) .brand__name { font-size: 20px; }
   .site-header:not(.is-compact) .brand__portrait { width: 28px; height: 35px; }
   .site-header:not(.is-compact) .header__mobile-contact { display: inline-block; font-size: 16px; font-weight: 500; line-height: 19px; }
-  .hero { padding-top: 172px; gap: 0; width: 100%; min-height: calc(100svh - 72px); }
+  .hero { padding-top: 172px; gap: 0; width: 100%; }
   .hero__portrait-row { position: relative; display: block; height: 82px; }
   .hero__portrait-row > .symbol { display: none; }
   .hero__portrait-row > .hero__symbol-mobile { display: grid; position: absolute; top: 30px; }
