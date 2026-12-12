@@ -1278,9 +1278,32 @@
           justify-content: flex-start;
         }
       }
+
+      .case-mobile-placeholder { display: none; }
+      @media (max-width: 600px), (max-width: 1000px) and (hover: none) and (pointer: coarse) {
+        body { background: #fff; }
+        body > .nav, body > .page { display: none; }
+        .case-mobile-placeholder {
+          display: flex; flex-direction: column; align-items: center; justify-content: center;
+          min-height: 100svh; padding: 48px 24px; text-align: center;
+          color: #000; background: #fff; font: 400 16px/1.5 system-ui, sans-serif;
+        }
+        .case-mobile-placeholder__eyebrow { margin: 0 0 20px; color: #858585; font-size: 15px; }
+        .case-mobile-placeholder h1 { max-width: 350px; margin: 0; font-size: 30px; line-height: 1.15; font-weight: 600; letter-spacing: -.025em; }
+        .case-mobile-placeholder__copy { max-width: 280px; margin: 20px 0 0; color: #777; }
+        .case-mobile-placeholder__back { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; margin-top: 32px; padding: 16px 30px; border-radius: 999px; background: #000; color: #fff; text-decoration: none; }
+        .case-mobile-placeholder__back:focus-visible { outline: 2px solid #2f80ed; outline-offset: 4px; }
+      }
     </style>
   </head>
   <body>
+    <main class="case-mobile-placeholder" aria-labelledby="case-mobile-title">
+      <p class="case-mobile-placeholder__eyebrow">AI-флорист</p>
+      <h1 id="case-mobile-title">Этот кейс лучше смотреть с&nbsp;компьютера</h1>
+      <p class="case-mobile-placeholder__copy">Мобильной версии пока нет.</p>
+      <a class="case-mobile-placeholder__back" href="../">На главную</a>
+    </main>
+
     <header class="nav">
       <a class="btn btn--brand" href="../">
         <span class="btn__inner"><span class="btn__text">Татьяна Андриянова</span></span>
@@ -2111,14 +2134,17 @@
         function initPhoneVideos() {
           const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           document.querySelectorAll(".case-phone__video").forEach((video) => {
-            if (reducedMotion) {
-              video.pause();
-              video.removeAttribute("autoplay");
-              return;
-            }
-            const play = () => video.play().catch(() => {});
-            if (video.readyState >= 2) play();
-            else video.addEventListener("loadeddata", play, { once: true });
+            const mobile = window.matchMedia("(max-width: 600px), (max-width: 1000px) and (hover: none) and (pointer: coarse)");
+            const sync = () => {
+              if (reducedMotion || mobile.matches) {
+                video.pause();
+                video.removeAttribute("autoplay");
+              } else video.play().catch(() => {});
+            };
+            video.addEventListener("play", () => { if (mobile.matches) video.pause(); });
+            video.addEventListener("loadeddata", sync, { once: true });
+            mobile.addEventListener("change", sync);
+            sync();
           });
         }
 

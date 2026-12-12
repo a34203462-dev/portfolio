@@ -1,5 +1,5 @@
 import { mountExpertImageMotion } from './case-expert-images.js';
-import { mountExpertVideo } from './case-expert-video.js';
+import { mountExpertVideo } from './case-expert-video.js?v=mobile-viewer-1';
 
 const caseDialog = document.querySelector('#expert-case');
 const caseTrigger = document.querySelector('[data-open-expert]');

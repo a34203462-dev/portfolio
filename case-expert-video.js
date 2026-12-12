@@ -15,7 +15,7 @@ export function mountExpertVideo(dialog) {
     button.setAttribute('aria-label', video.paused ? 'Воспроизвести видео прототипа' : 'Приостановить видео прототипа');
   }
   function sync() {
-    if (active && visible && !document.hidden && !reducedMotion.matches && !userPaused) {
+    if (active && visible && !document.hidden && video.dataset.mediaViewerActive !== 'true' && !reducedMotion.matches && !userPaused) {
       video.play().catch(updateButton);
     } else video.pause();
   }
@@ -25,6 +25,10 @@ export function mountExpertVideo(dialog) {
   }, { root: dialog, threshold: [0, 0.45] });
   video.addEventListener('play', updateButton);
   video.addEventListener('pause', updateButton);
+  video.addEventListener('case-media-viewer-restore', event => {
+    userPaused = event.detail.paused;
+    updateButton();
+  });
   video.addEventListener('error', () => { video.controls = true; button.hidden = true; });
   button.addEventListener('click', () => {
     userPaused = !video.paused;

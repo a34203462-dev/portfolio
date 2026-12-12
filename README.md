@@ -22,3 +22,5 @@ python3 -m http.server 8767 --bind 127.0.0.1
 ## Архив
 
 Предыдущая опубликованная версия сохранена в ветке `codex/archive-portfolio-v1-2026-12-12` на коммите `45c608ac711e0c8d241b93111cfab5b25be3e68a`. Ветка не публикуется на GitHub Pages, ссылок на старую главную на сайте нет. Для восстановления можно перенести нужные файлы из архивной ветки новым коммитом, без переписывания истории.
+
+Mobile: Figma hero 8:35538, unfinished cases hidden up to 600px. Expert case media opens in a fullscreen dialog with zoom and video controls; closing restores the case position. AI-florist shows a mobile placeholder and retains its desktop content. Concepts are unchanged. Run python3 build.py after editing homepage sources to refresh asset hashes.
