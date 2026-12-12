@@ -8,10 +8,14 @@ export function mountExpertVideo(dialog) {
 
   function configureInline() {
     video.controls = false;
+    video.removeAttribute('controls');
     video.muted = true;
     video.defaultMuted = true;
     video.loop = true;
     video.playsInline = true;
+    video.setAttribute('playsinline', '');
+    video.setAttribute('webkit-playsinline', '');
+    video.tabIndex = -1;
     video.disablePictureInPicture = true;
     video.disableRemotePlayback = true;
     video.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback noplaybackrate');

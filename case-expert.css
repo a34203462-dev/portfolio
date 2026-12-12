@@ -88,7 +88,11 @@ html.expert-is-open, .expert-is-open body { overflow: hidden; }
 /* Clip the video layer itself as well as its wrapper, including Android's promoted layer. */
 .expert-case__video, .expert-case__video video { border-radius: var(--expert-video-radius); overflow: hidden; overflow: clip; clip-path: inset(0 round var(--expert-video-radius)); }
 .expert-case__video video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+/* A plain cover receives taps instead of Android's promoted video layer.
+   It has no action or focus target and leaves native page scrolling intact. */
+.expert-case__video::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; background: transparent; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
 .expert-case__video video::-webkit-media-controls,
+.expert-case__video video::-webkit-media-controls-panel,
 .expert-case__video video::-webkit-media-controls-enclosure,
 .expert-case__video video::-webkit-media-controls-overlay-play-button { display: none !important; }
 .expert-media--alternatives { aspect-ratio: 664 / 336; background: #f4f4f4; }

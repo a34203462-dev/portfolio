@@ -1,23 +1,23 @@
-/** Mobile-only, dependency-free media viewer for case illustrations and video. */
+/** Mobile-only image viewer with pinch zoom and one-finger panning. */
 const MOBILE_QUERY = '(max-width: 600px), (max-width: 1000px) and (hover: none) and (pointer: coarse)';
-const MEDIA = '#expert-case .expert-case__body img[alt], #expert-case .expert-case__body video';
-const WRAPPERS = '[data-expert-slide], .expert-hero-art__screen, .expert-alternatives__card, .expert-case__video';
+const MEDIA = '#expert-case .expert-case__body img[alt]';
+const WRAPPERS = '[data-expert-slide], .expert-hero-art__screen, .expert-alternatives__card';
+const MAX_ZOOM = 6;
 let mounted;
 
 export function mountCaseMediaViewer() {
   if (mounted) return mounted;
   const mobile = matchMedia(MOBILE_QUERY);
-  const sources = [...document.querySelectorAll(MEDIA)].filter(media => {
-    if (!media.matches('img, video') || media.closest('a, button, .case-rec, [data-media-viewer-ignore], .case-soft-scene')) return false;
-    return media.tagName === 'VIDEO' || media.alt.trim() || media.hasAttribute('data-media-viewer');
-  });
+  const sources = [...document.querySelectorAll(MEDIA)].filter(media =>
+    media.matches('img') && media.alt.trim() && !media.closest('a, button, .case-rec, [data-media-viewer-ignore], .case-soft-scene')
+  );
   const attributes = new Map();
   const dialog = document.createElement('dialog');
   dialog.className = 'case-media-viewer';
   dialog.setAttribute('aria-label', 'Просмотр изображения');
   dialog.innerHTML = `
     <button class="case-media-viewer__close" type="button" aria-label="Закрыть просмотр"><span aria-hidden="true">×</span></button>
-    <p class="case-media-viewer__hint" hidden>Листай изображение пальцем</p>
+    <p class="case-media-viewer__hint">Разводи пальцы, чтобы приблизить</p>
     <div class="case-media-viewer__viewport"><div class="case-media-viewer__canvas"></div></div>
     <div class="case-media-viewer__tools">
       <button type="button" data-media-zoom="out" aria-label="Уменьшить изображение">−</button>
@@ -33,8 +33,10 @@ export function mountCaseMediaViewer() {
   const fitButton = tools.querySelector('[data-media-zoom="fit"]');
   const status = dialog.querySelector('.case-media-viewer__status');
   const hint = dialog.querySelector('.case-media-viewer__hint');
+  const pointers = new Map();
   let active = null;
   let gesture = null;
+  let pinch = null;
   let closing = false;
 
   function isVisible(source) {
@@ -43,13 +45,12 @@ export function mountCaseMediaViewer() {
   function resolveTarget(event) {
     const target = event.target instanceof Element ? event.target : null;
     if (!target || target.closest('a, button, [data-media-viewer-ignore], .case-media-viewer')) return null;
-    const direct = target.closest('img, video');
+    const direct = target.closest('img');
     if (sources.includes(direct) && isVisible(direct)) return direct;
     const wrapper = target.closest(WRAPPERS);
     if (!wrapper) return null;
-    // Screens inside a phone can have pointer-events:none; masks can also sit
-    // over a research image. Resolve their content without changing the markup.
-    return [...wrapper.querySelectorAll('video, img')].find(media => sources.includes(media) && isVisible(media)) || null;
+    // Phone frames and research masks can sit above the actual image.
+    return [...wrapper.querySelectorAll('img')].find(media => sources.includes(media) && isVisible(media)) || null;
   }
   function refreshSources() {
     for (const source of sources) {
@@ -61,7 +62,7 @@ export function mountCaseMediaViewer() {
         source.tabIndex = 0;
         source.setAttribute('role', 'button');
         source.setAttribute('aria-haspopup', 'dialog');
-        source.setAttribute('aria-label', `${saved['aria-label'] || source.alt || 'Видео'}. Открыть на весь экран`);
+        source.setAttribute('aria-label', `${saved['aria-label'] || source.alt}. Открыть на весь экран`);
       } else if (!mobile.matches && attributes.has(source)) {
         for (const [name, value] of Object.entries(attributes.get(source))) {
           if (value === null) source.removeAttribute(name);
@@ -75,63 +76,80 @@ export function mountCaseMediaViewer() {
   }
   function resizeMedia() {
     if (!active) return;
-    const media = active.media;
-    const width = media.naturalWidth || active.source.naturalWidth || media.videoWidth || active.source.videoWidth || 1;
-    const height = media.naturalHeight || active.source.naturalHeight || media.videoHeight || active.source.videoHeight || 1;
+    const width = active.media.naturalWidth || active.source.naturalWidth || 1;
+    const height = active.media.naturalHeight || active.source.naturalHeight || 1;
     const availableWidth = Math.max(1, viewport.clientWidth - 32);
     const availableHeight = Math.max(1, viewport.clientHeight - 32);
-    // Preserve the original media proportions in the enlarged view.
-    const displayWidth = width;
-    const ratio = Math.min(availableWidth / displayWidth, availableHeight / height);
-    canvas.style.width = `${displayWidth * ratio * active.zoom}px`;
+    const ratio = Math.min(availableWidth / width, availableHeight / height);
+    canvas.style.width = `${width * ratio * active.zoom}px`;
     canvas.style.height = `${height * ratio * active.zoom}px`;
     fitButton.textContent = `${Math.round(active.zoom * 100)}%`;
-    hint.hidden = active.video || active.zoom <= 1;
+    hint.textContent = active.zoom > 1 ? 'Перемещай одним пальцем, масштабируй двумя' : 'Разводи пальцы, чтобы приблизить';
+    viewport.classList.toggle('is-zoomed', active.zoom > 1);
     tools.querySelector('[data-media-zoom="out"]').disabled = active.zoom <= 1;
-    tools.querySelector('[data-media-zoom="in"]').disabled = active.zoom >= 4;
+    tools.querySelector('[data-media-zoom="in"]').disabled = active.zoom >= MAX_ZOOM;
   }
-  function changeZoom(next) {
-    if (!active || active.video) return;
-    const old = active.zoom;
-    const newZoom = Math.min(4, Math.max(1, next));
-    const x = (viewport.scrollLeft + viewport.clientWidth / 2) / old;
-    const y = (viewport.scrollTop + viewport.clientHeight / 2) / old;
-    active.zoom = newZoom;
+  function anchorAt(x, y) {
+    const rect = canvas.getBoundingClientRect();
+    return { x: (x - rect.left) / rect.width, y: (y - rect.top) / rect.height };
+  }
+  function changeZoom(next, point, anchor) {
+    if (!active) return;
+    const rect = viewport.getBoundingClientRect();
+    point ||= { x: rect.left + viewport.clientWidth / 2, y: rect.top + viewport.clientHeight / 2 };
+    anchor ||= anchorAt(point.x, point.y);
+    active.zoom = Math.min(MAX_ZOOM, Math.max(1, next));
     resizeMedia();
-    viewport.scrollLeft = newZoom === 1 ? 0 : x * newZoom - viewport.clientWidth / 2;
-    viewport.scrollTop = newZoom === 1 ? 0 : y * newZoom - viewport.clientHeight / 2;
+    const imageRect = canvas.getBoundingClientRect();
+    // Keep the part of the image between the fingers underneath their midpoint.
+    viewport.scrollLeft += imageRect.left + anchor.x * imageRect.width - point.x;
+    viewport.scrollTop += imageRect.top + anchor.y * imageRect.height - point.y;
+    if (active.zoom === 1) viewport.scrollTop = viewport.scrollLeft = 0;
   }
+  function resetPointers() { pointers.clear(); pinch = null; }
+  function beginPinch() {
+    const [a, b] = [...pointers.values()];
+    if (!a || !b || !active) { pinch = null; return; }
+    const x = (a.x + b.x) / 2;
+    const y = (a.y + b.y) / 2;
+    pinch = { distance: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), zoom: active.zoom, anchor: anchorAt(x, y) };
+  }
+  viewport.addEventListener('pointerdown', event => {
+    if (!active || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    event.preventDefault();
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    viewport.setPointerCapture(event.pointerId);
+    if (pointers.size === 2) beginPinch();
+  });
+  viewport.addEventListener('pointermove', event => {
+    const previous = pointers.get(event.pointerId);
+    if (!active || !previous) return;
+    event.preventDefault();
+    pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (pointers.size >= 2 && pinch) {
+      const [a, b] = [...pointers.values()];
+      changeZoom(pinch.zoom * Math.hypot(a.x - b.x, a.y - b.y) / pinch.distance,
+        { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, pinch.anchor);
+    } else {
+      viewport.scrollLeft -= event.clientX - previous.x;
+      viewport.scrollTop -= event.clientY - previous.y;
+    }
+  });
+  function releasePointer(event) {
+    if (!pointers.delete(event.pointerId)) return;
+    beginPinch();
+  }
+  viewport.addEventListener('pointerup', releasePointer);
+  viewport.addEventListener('pointercancel', releasePointer);
+  viewport.addEventListener('lostpointercapture', releasePointer);
+
   function finishClose({ restoreScroll = true } = {}) {
     if (!active) return;
     const previous = active;
     active = null;
     closing = false;
+    resetPointers();
     previous.owner?.removeEventListener('close', previous.onOwnerClose);
-    if (previous.video) {
-      const { source, media } = previous;
-      const loaded = media.readyState >= 1;
-      // The fullscreen film autoplays without controls; return to the source's
-      // prior playing/paused state rather than implicitly changing that choice.
-      const paused = !previous.wasPlaying;
-      const currentTime = loaded ? media.currentTime : previous.sourceTime;
-      media.pause();
-      source.removeEventListener('play', previous.keepSourcePaused);
-      delete source.dataset.mediaViewerActive;
-      if (Number.isFinite(currentTime)) {
-        try { source.currentTime = currentTime; } catch { /* Metadata may still be loading. */ }
-      }
-      source.muted = media.muted;
-      source.volume = media.volume;
-      source.playbackRate = media.playbackRate;
-      source.dispatchEvent(new CustomEvent('case-media-viewer-restore', { detail: { paused } }));
-      const owner = source.closest('dialog');
-      if (!source.matches('[data-expert-video]')) {
-        if (!paused && !document.hidden && (!owner || (owner.open && !owner.classList.contains('is-closing')))) source.play().catch(() => {});
-        else source.pause();
-      }
-      media.removeAttribute('src');
-      media.load();
-    }
     if (dialog.open) dialog.close();
     canvas.replaceChildren();
     document.documentElement.classList.remove('case-media-is-open');
@@ -153,22 +171,19 @@ export function mountCaseMediaViewer() {
     } else finishClose();
   }
   function open(source) {
-    if (!mobile.matches || active || !isVisible(source)) return;
-    const isVideo = source.tagName === 'VIDEO';
-    const media = document.createElement(isVideo ? 'video' : 'img');
-    const researchImage = !isVideo && Boolean(source.closest('[data-expert-slide], .expert-media--research'));
-    const initialZoom = isVideo ? 1 : Math.min(4, Math.max(1, Number(source.dataset.mediaViewerZoom) || (researchImage ? 3 : 1)));
+    if (!mobile.matches || active || !sources.includes(source) || !isVisible(source)) return;
+    const media = document.createElement('img');
     const scroll = [];
     for (let ancestor = source.parentElement; ancestor; ancestor = ancestor.parentElement) {
       if (ancestor.scrollTop || ancestor.scrollLeft) scroll.push([ancestor, ancestor.scrollTop, ancestor.scrollLeft]);
     }
     const state = {
-      source, media, video: isVideo, zoom: initialZoom, scroll,
-      owner: source.closest('dialog'),
+      source, media, zoom: 1, scroll, owner: source.closest('dialog'),
       focus: document.activeElement, windowX: window.scrollX, windowY: window.scrollY,
       historyKey: `media-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
     };
     active = state;
+    resetPointers();
     state.onOwnerClose = () => {
       if (active !== state) return;
       if (history.state?.caseMediaViewer === state.historyKey) {
@@ -180,48 +195,11 @@ export function mountCaseMediaViewer() {
     };
     state.owner?.addEventListener('close', state.onOwnerClose);
     status.textContent = '';
-    tools.hidden = isVideo;
-    dialog.classList.toggle('is-video', isVideo);
-    dialog.setAttribute('aria-label', isVideo ? 'Просмотр видео' : (source.alt || 'Просмотр изображения'));
-    if (isVideo) {
-      const wasPlaying = !source.paused;
-      const currentTime = source.currentTime;
-      state.wasPlaying = wasPlaying;
-      state.sourceTime = currentTime;
-      source.dataset.mediaViewerActive = 'true';
-      state.keepSourcePaused = () => source.pause();
-      source.addEventListener('play', state.keepSourcePaused);
-      source.pause();
-      media.controls = false;
-      media.playsInline = true;
-      media.setAttribute('playsinline', '');
-      media.setAttribute('webkit-playsinline', '');
-      media.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback');
-      media.disablePictureInPicture = true;
-      media.disableRemotePlayback = true;
-      media.muted = true;
-      media.defaultMuted = true;
-      media.volume = source.volume;
-      media.loop = true;
-      media.autoplay = true;
-      media.playbackRate = source.playbackRate;
-      media.preload = 'auto';
-      media.poster = source.poster;
-      media.src = source.currentSrc || source.getAttribute('src') || source.querySelector('source')?.src || '';
-      media.addEventListener('loadedmetadata', () => {
-        if (active !== state) return;
-        if (Number.isFinite(currentTime)) {
-          try { media.currentTime = currentTime; } catch { /* Playback is still available from the beginning. */ }
-        }
-        resizeMedia();
-        if (!document.hidden) media.play().catch(() => {});
-      }, { once: true });
-    } else {
-      media.alt = source.alt;
-      media.draggable = false;
-      media.src = source.currentSrc || source.src;
-      media.addEventListener('load', resizeMedia, { once: true });
-    }
+    dialog.setAttribute('aria-label', source.alt || 'Просмотр изображения');
+    media.alt = source.alt;
+    media.draggable = false;
+    media.src = source.currentSrc || source.src;
+    media.addEventListener('load', () => { if (active === state) resizeMedia(); }, { once: true });
     media.addEventListener('error', () => { if (active === state) status.textContent = 'Не удалось загрузить файл'; }, { once: true });
     canvas.replaceChildren(media);
     document.documentElement.classList.add('case-media-is-open');
@@ -229,10 +207,6 @@ export function mountCaseMediaViewer() {
     closeButton.focus({ preventScroll: true });
     viewport.scrollTop = viewport.scrollLeft = 0;
     resizeMedia();
-    if (!isVideo && state.zoom > 1) {
-      viewport.scrollLeft = Math.max(0, (viewport.scrollWidth - viewport.clientWidth) / 2);
-    }
-    if (isVideo) media.play().catch(() => {});
     try { history.pushState({ ...(history.state || {}), caseMediaViewer: state.historyKey }, '', location.href); }
     catch { state.historyKey = null; }
   }
@@ -272,15 +246,10 @@ export function mountCaseMediaViewer() {
   closeButton.addEventListener('click', requestClose);
   tools.addEventListener('click', event => {
     const action = event.target.closest('[data-media-zoom]')?.dataset.mediaZoom;
-    if (action) changeZoom(action === 'fit' ? 1 : active.zoom * (action === 'in' ? 1.6 : 1 / 1.6));
+    if (action && active) changeZoom(action === 'fit' ? 1 : active.zoom * (action === 'in' ? 1.6 : 1 / 1.6));
   });
   window.addEventListener('popstate', () => { if (active && history.state?.caseMediaViewer !== active.historyKey) finishClose(); });
-  window.addEventListener('resize', resizeMedia);
-  document.addEventListener('visibilitychange', () => {
-    if (!active?.video) return;
-    if (document.hidden) active.media.pause();
-    else active.media.play().catch(() => {});
-  });
+  window.addEventListener('resize', () => { resetPointers(); resizeMedia(); });
   mobile.addEventListener('change', refreshSources);
   refreshSources();
   mounted = { open, close: requestClose, refresh: refreshSources };
