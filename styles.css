@@ -127,6 +127,7 @@ img { display: block; }
 
 .cases { margin: 120px auto 0; }
 .about { padding-top: 166px; }
+.about__mobile-break { display: none; }
 .about__heading { display: flex; align-items: center; justify-content: space-between; width: min(900px, calc(100% - 48px)); margin: 0 auto; }
 .about__heading h2 { font-size: 40px; line-height: 48px; text-align: center; font-weight: 800; }
 .about__tarot-copy, .about__personal-copy { font-weight: 500; font-size: 16px; line-height: 22px; text-align: center; padding: 0 16px; }
@@ -220,32 +221,40 @@ img { display: block; }
   .cases { margin-top: 72px; }
   .case-card[data-case-pending] { display: none; }
   .about { padding-top: 96px; }
-  .about__heading { width: calc(100% - 40px); gap: 12px; }
-  .about__heading h2 { font-size: clamp(20px, 6.6vw, 34px); line-height: 1.2; white-space: nowrap; }
-  .about__heading > .symbol:nth-child(2), .about__heading > .symbol:nth-child(4) { display: none; }
-  .about__tarot-copy { margin-top: 60px; }
-  .about__tarot-copy, .about__personal-copy { font-size: 13px; line-height: 20px; }
-  .about__tarot-copy br:nth-child(2) { display: none; }
-  .tarot { width: 340px; margin-top: 24px; height: 360px; }
-  .tarot__position { transform: scale(.82); transform-origin: top left; }
-  .tarot__position--front { left: 12px; }
-  .tarot__position--back { left: 115px; top: 72px; }
-  .tarot__position .tarot__caption { font-size: 17px; }
-  .about__personal-copy { margin-top: 62px; }
-  .photos { margin-top: 40px; }
-  .footer { width: calc(100% - 40px); margin-top: 100px; padding-bottom: 60px; }
-  .footer__title { font-size: clamp(34px, 11.4vw, 72px); }
-  .footer__links { margin-top: 40px; gap: 24px; }
-  .footer__email { font-size: 14px; }
-  .footer__socials { gap: 10px; }
-  .footer__socials .button { font-size: 13px; padding: 16px 21px; }
+  /* Figma 39:8782: about and contact composition at 393px. */
+  .about__mobile-break { display: inline; }
+  .about__desktop-break { display: none; }
+  .about__heading { width: min(279px, calc(100% - 40px)); gap: 12px; }
+  .about__heading h2 { font-size: 24px; line-height: 1.2; }
+  .about__heading > .symbol:first-child, .about__heading > .symbol:last-child { display: none; }
+  .about__tarot-copy, .about__personal-copy { padding: 0; margin-inline: auto; font-size: 16px; line-height: 22px; }
+  .about__tarot-copy { top: 0; width: min(333px, calc(100% - 40px)); margin-top: 30.4px; }
+  .tarot { width: 259px; margin-top: 52px; height: 278.113px; }
+  .tarot__position--front { left: 0; width: 160.204px; height: 217.959px; }
+  .tarot__position--back { left: 80.31px; top: 56.54px; width: 169.694px; height: 221.573px; }
+  .tarot__card { width: 116.726px; height: 195.696px; border-width: 3px; border-radius: 20px; }
+  .tarot__card > img { border-radius: 20px; }
+  .tarot__position .tarot__caption { font-size: 12px; line-height: 16px; padding: 12px 16px; }
+  .about__personal-copy { width: min(283px, calc(100% - 40px)); margin-top: 92.887px; }
+  .photos { width: 199.944px; height: 86.003px; margin-top: 38px; }
+  .photos__position--gym { width: 85.893px; height: 85.893px; top: .11px; }
+  .photos__position--sketch { width: 82.611px; height: 82.611px; left: 58.772px; }
+  .photos__position--selfie { width: 80.275px; height: 80.275px; top: 1.9px; }
+  .photos__card { width: 72.386px; height: 72.386px; border-width: 3px; border-radius: 28px; }
+  .photos__card > img, .photos__crop { border-radius: 28px; }
+  .photos__gym { left: 2.06%; }
+  .photos__sketch { left: 5.89%; }
+  .footer { width: min(334px, calc(100% - 58px)); margin-top: 71.997px; padding-bottom: 60px; }
+  .footer__title { font-size: clamp(38px, calc((100vw - 58px) * .1497), 50px); }
+  .footer__dog { left: 4.18em; top: 0; width: 1.7em; height: 1.28em; }
+  .footer__links { margin-top: 40px; align-items: center; gap: 66px; }
+  .footer__email-wrap { order: 1; }
+  .footer__email { font-size: 16px; white-space: nowrap; }
+  .footer__socials { flex-direction: column; align-items: center; gap: 16px; }
+  .footer__socials .button { height: 52px; font-size: 16px; padding: 0 32px; }
 }
 @media (max-width: 360px) {
   .hero__copy h1 { font-size: 40px; }
-  .tarot { width: 300px; height: 327px; }
-  .tarot__position { transform: scale(.74); }
-  .tarot__position--front { left: 0; }
-  .tarot__position--back { left: 103px; top: 65px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
