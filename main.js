@@ -1,96 +1,58 @@
-(function () {
-  const MOSCOW_TZ = "Europe/Moscow";
+import { mountMapPin } from './interactive-pin.js';
+import { mountPageMotion } from './motion.js?v=photo-entry-1';
+import { mountCaseOverlays } from './case-overlays.js';
+import { mountEmailCopy } from './email-copy.js?v=1';
 
-  function pad2(n) {
-    return String(n).padStart(2, "0");
-  }
+const header = document.querySelector('.site-header');
+const contact = header.querySelector('.header__contact');
+const location = header.querySelector('.location');
+let compact = false;
+let frame = 0;
+function updateHeader() {
+  frame = 0;
+  const next = compact ? window.scrollY > 64 : window.scrollY > 120;
+  if (next === compact) return;
+  compact = next;
+  header.classList.toggle('is-compact', compact);
+  contact.tabIndex = compact ? 0 : -1;
+  contact.setAttribute('aria-hidden', String(!compact));
+  location.tabIndex = compact ? -1 : 0;
+  location.setAttribute('aria-hidden', String(compact));
+}
+window.addEventListener('scroll', () => {
+  if (!frame) frame = requestAnimationFrame(updateHeader);
+}, { passive: true });
+updateHeader();
+window.addEventListener('pageshow', updateHeader);
 
-  function getMoscowTimeParts(date) {
-    const d = date instanceof Date ? date : new Date();
-    const formatter = new Intl.DateTimeFormat("en-US", {
-      timeZone: MOSCOW_TZ,
-      hour: "numeric",
-      minute: "numeric",
-      hour12: false,
-    });
-    const parts = formatter.formatToParts(d);
-    let hour = 0;
-    let minute = 0;
-    for (const p of parts) {
-      if (p.type === "hour") hour = Number(p.value);
-      if (p.type === "minute") minute = Number(p.value);
+const cards = document.querySelectorAll('.case-card');
+// Blur a copy of the visual scene instead of sampling a masked backdrop.
+// This avoids Safari's hard edge on backdrop-filter inside a scaled card.
+for (const card of cards) {
+  const art = card.querySelector('.case-art');
+  const softScene = art.querySelector('.case-soft-scene__content');
+  if (!softScene) continue;
+  const visualLayers = [...art.children].filter(element =>
+    !element.matches('.case-soft-scene, .case-fade, .case-fade-wrap, .case-card__title')
+  );
+  for (const layer of visualLayers) {
+    const copy = layer.cloneNode(true);
+    for (const element of [copy, ...copy.querySelectorAll('*')]) {
+      for (const attribute of ['id', 'data-node-id', 'tabindex', 'role', 'aria-label', 'aria-labelledby']) {
+        element.removeAttribute(attribute);
+      }
+      if (element.tagName === 'IMG') element.alt = '';
     }
-    return { hour, minute };
+    softScene.append(copy);
   }
+}
+const sizeCards = new ResizeObserver(entries => {
+  for (const entry of entries) entry.target.style.setProperty('--card-scale', entry.contentRect.width / 540);
+});
+cards.forEach(card => sizeCards.observe(card));
 
-  function formatMoscowClock(date) {
-    const { hour, minute } = getMoscowTimeParts(date);
-    return `${pad2(hour)}:${pad2(minute)}`;
-  }
-
-  function setMoscowDatetimeAttr(el, date) {
-    const f = new Intl.DateTimeFormat("en-CA", {
-      timeZone: MOSCOW_TZ,
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    });
-    const parts = f.formatToParts(date);
-    const get = (t) => parts.find((p) => p.type === t)?.value ?? "00";
-    el.setAttribute("datetime", `${get("year")}-${get("month")}-${get("day")}T${get("hour")}:${get("minute")}:00+03:00`);
-  }
-
-  function updateMoscowTime() {
-    const el = document.getElementById("moscow-time");
-    if (!el) return;
-    const now = new Date();
-    el.textContent = formatMoscowClock(now);
-    setMoscowDatetimeAttr(el, now);
-  }
-
-  function initMoscowClock() {
-    updateMoscowTime();
-    setInterval(updateMoscowTime, 60_000);
-  }
-
-  function initHeroReveals() {
-    const hero = document.querySelector(".hero");
-    if (!hero) return;
-
-    const reveals = hero.querySelectorAll(".js-reveal");
-    if (!reveals.length) return;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      reveals.forEach((el) => el.classList.add("is-visible"));
-      return;
-    }
-
-    const staggerMs = 85;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          reveals.forEach((el, i) => {
-            window.setTimeout(() => {
-              el.classList.add("is-visible");
-            }, i * staggerMs);
-          });
-          io.unobserve(hero);
-        });
-      },
-      { root: null, threshold: 0.05 }
-    );
-
-    io.observe(hero);
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    initMoscowClock();
-    initHeroReveals();
-  });
-})();
+const pinHost = document.querySelector('.location__pin');
+mountMapPin(pinHost, { trigger: document.querySelector('.location') });
+mountPageMotion();
+mountCaseOverlays();
+mountEmailCopy();

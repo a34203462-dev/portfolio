@@ -1,0 +1,248 @@
+/* Each artboard preserves Figma's 540 × 400 geometry. The outer card is fluid;
+   ResizeObserver sets --card-scale to its width / 540. */
+.cases {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: min(1100px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.case-card {
+  position: relative;
+  display: block;
+  min-width: 0;
+  aspect-ratio: 540 / 400;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 9.259259% / 12.5%;
+  color: #000;
+  text-decoration: none;
+}
+.case-card:focus-visible { outline: 3px solid #2f80ed; outline-offset: 6px; }
+.case-art {
+  position: relative;
+  width: 540px;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 50px;
+  transform: scale(var(--card-scale, 1));
+  transform-origin: top left;
+}
+.case-card--expert { --case-background: #ffdd29; }
+.case-card--expert, .case-card--expert .case-art { background: var(--case-background); }
+.case-card--florist { --case-background: radial-gradient(ellipse 270px 200px at center, #ebe9ff 0%, #f2f1f7 100%); }
+.case-card--florist, .case-card--florist .case-art { background: var(--case-background); }
+.case-card--finance { --case-background: #2f80ed; }
+.case-card--finance, .case-card--finance .case-art { background: var(--case-background); }
+.case-card--rent { --case-background: #d9beff; }
+.case-card--rent, .case-card--rent .case-art { background: var(--case-background); }
+.case-card img { display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+.case-star, .case-florist-glow { position: absolute; z-index: 0; pointer-events: none; }
+/* SVGs keep their intrinsic exported width and height, including effect bounds. */
+.case-star { mix-blend-mode: plus-lighter; transform-origin: 50% 50%; }
+.case-star--expert-burn { left: -5.9px; top: 15.1px; mix-blend-mode: color-burn; }
+.case-star--expert-right { left: 106.1px; top: 32.1px; }
+.case-star--expert-left { left: -269.9px; top: 57.1px; }
+.case-star--rent-left { left: -269.9px; top: -355.9px; }
+.case-star--rent-right { left: 105.1px; top: 43.1px; }
+.case-florist-glow { left: -27.5px; top: -232.5px; }
+
+/* Non-star glows share an inherited orbit amplitude with their blurred copies.
+   Stars rotate in place, keeping their own centres fixed. */
+@property --case-shimmer-amount {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.case-card {
+  --case-shimmer-amount: 0;
+  transition: --case-shimmer-amount .7s cubic-bezier(.22, 1, .36, 1);
+}
+.case-star {
+  --flow-duration: 21s;
+}
+.case-star--expert-burn { --flow-duration: 24s; }
+.case-star--expert-right { --flow-duration: 20s; }
+.case-star--expert-left { --flow-duration: 24s; }
+.case-star--rent-left { --flow-duration: 22s; }
+.case-star--rent-right { --flow-duration: 18s; }
+.case-florist-glow { --flow-radius: 45px; --flow-duration: 7s; }
+.case-card--finance .case-art::before,
+.case-card--finance .case-soft-scene__content::before {
+  content: "";
+  position: absolute;
+  inset: -160px;
+  pointer-events: none;
+  opacity: calc(var(--case-shimmer-amount) * .65);
+  background:
+    radial-gradient(ellipse at 68% 28%, #a4d5ff 0%, #75b8ff88 20%, #75b8ff00 52%),
+    radial-gradient(ellipse at 25% 60%, #6679f4aa 0%, #6679f400 55%);
+  --flow-radius: 75px;
+  --flow-duration: 8s;
+}
+@keyframes case-background-orbit {
+  from {
+    transform: translateX(calc(var(--flow-radius) * var(--case-shimmer-amount) * -1))
+      rotate(0turn) translateX(calc(var(--flow-radius) * var(--case-shimmer-amount))) rotate(0turn);
+  }
+  to {
+    transform: translateX(calc(var(--flow-radius) * var(--case-shimmer-amount) * -1))
+      rotate(1turn) translateX(calc(var(--flow-radius) * var(--case-shimmer-amount))) rotate(-1turn);
+  }
+}
+@keyframes case-star-spin {
+  from { transform: rotate(0turn); }
+  to { transform: rotate(1turn); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-star {
+    animation: case-star-spin var(--flow-duration) linear infinite paused;
+  }
+  .case-florist-glow,
+  .case-card--finance .case-art::before,
+  .case-card--finance .case-soft-scene__content::before {
+    animation: case-background-orbit var(--flow-duration) linear infinite paused;
+  }
+  .case-star--expert-burn, .case-star--expert-left, .case-star--rent-right {
+    animation-direction: reverse;
+  }
+  .case-card:focus-visible { --case-shimmer-amount: 1; }
+  .case-card:focus-visible :is(.case-star, .case-florist-glow),
+  .case-card--finance:focus-visible .case-art::before,
+  .case-card--finance:focus-visible .case-soft-scene__content::before {
+    animation-play-state: running;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .case-card:hover { --case-shimmer-amount: 1; }
+  .case-card:hover :is(.case-star, .case-florist-glow),
+  .case-card--finance:hover .case-art::before,
+  .case-card--finance:hover .case-soft-scene__content::before {
+    animation-play-state: running;
+  }
+}
+
+.case-logo { position: absolute; z-index: 1; height: 24px; pointer-events: none; }
+.case-logo img { position: absolute; }
+.case-logo--realty { left: 181px; top: 36px; width: 177.6px; }
+.case-logo__realty-icon { position: absolute; left: 14.41%; top: 0; width: 24px; height: 24px; transform: scaleX(-1); border-radius: 136.242px; overflow: hidden; }
+.case-logo__realty-disc { left: 0; top: 0; transform: rotate(180deg); }
+.case-logo__realty-mark { left: 17.58%; top: 13.66%; transform: scaleX(-1); }
+.case-logo__realty-name { left: 31.53%; top: 16.67%; }
+.case-logo__yandex { left: 0; top: 0; }
+.case-logo--rent { left: 206px; top: 35px; width: 128px; }
+.case-logo__rent-name { left: 41.86%; top: 11.4%; }
+.case-logo__rent-yandex { left: 0; top: .71%; }
+.case-logo__rent-icon { left: 19.35%; top: 0; }
+
+.case-phone {
+  position: absolute;
+  z-index: 1;
+  left: 107px;
+  top: 84px;
+  width: 326px;
+  height: 669px;
+  transform-origin: 50% 25%;
+  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+.case-phone--florist { top: 50px; }
+.case-phone__body { width: 326px; height: 669px; object-fit: cover; pointer-events: none; }
+.case-phone__screen { position: absolute; top: 11px; left: 13px; width: 300px; height: 336px; overflow: hidden; border-radius: 47px; pointer-events: none; }
+.case-phone__screen img { position: absolute; width: 100%; left: 0; }
+.case-phone__screen--expert img { top: -.02%; height: 193.33%; }
+.case-phone__screen--rent img { top: 0; height: 193.57%; }
+.case-laptop { position: absolute; z-index: 1; left: 9px; top: 58px; width: 740px; height: 453px; transform-origin: 40% 40%; transition: transform .45s cubic-bezier(.22, 1, .36, 1); }
+.case-laptop__body { position: absolute; inset: 0; overflow: hidden; border-radius: 22px; }
+.case-laptop__body img { position: absolute; width: 99.97%; height: 108.62%; left: .02%; top: -4.19%; }
+.case-laptop__screen { position: absolute; left: 77px; top: 49px; width: 574px; height: 344px; overflow: hidden; border-bottom-left-radius: 4px; }
+.case-laptop__screen img { position: absolute; width: 100%; height: 110.83%; left: 0; top: -.05%; }
+
+.case-fade, .case-fade-wrap { position: absolute; z-index: 3; pointer-events: none; }
+/* Blur a copy of the visual scene, then mask that copy in a separate
+   wrapper. This avoids WebKit's backdrop-filter/mask seams under scaling. */
+.case-soft-scene {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+  --scene-blur-start: 263px;
+  --scene-blur-range: calc(400px - var(--scene-blur-start));
+  mask-image: linear-gradient(to bottom,
+    transparent var(--scene-blur-start),
+    rgb(0 0 0 / 70%) calc(var(--scene-blur-start) + var(--scene-blur-range) * .25),
+    #000 calc(var(--scene-blur-start) + var(--scene-blur-range) * .6));
+  -webkit-mask-image: linear-gradient(to bottom,
+    transparent var(--scene-blur-start),
+    rgb(0 0 0 / 70%) calc(var(--scene-blur-start) + var(--scene-blur-range) * .25),
+    #000 calc(var(--scene-blur-start) + var(--scene-blur-range) * .6));
+}
+.case-card--expert .case-soft-scene { --scene-blur-start: 270px; }
+.case-card--finance .case-soft-scene { --scene-blur-start: 209px; }
+.case-card--rent .case-soft-scene { --scene-blur-start: 285px; }
+.case-soft-scene__content {
+  position: absolute;
+  inset: 0;
+  width: 540px;
+  height: 400px;
+  background: var(--case-background);
+  filter: blur(12.5px);
+  isolation: isolate;
+}
+.case-fade::after { content: ""; position: absolute; inset: 0; background: var(--fade-gradient); }
+
+.case-fade-wrap { display: flex; align-items: center; justify-content: center; }
+.case-fade-wrap--expert { left: -48px; top: 256.86px; width: 631.541px; height: 198.026px; }
+.case-fade--expert { position: relative; width: 622.151px; height: 154.159px; flex: none; transform: rotate(4.08deg); --fade-gradient: linear-gradient(to bottom, #ffdd2900, #ffdd29 93.802%); }
+.case-fade--florist { left: -41px; top: 263px; width: 622px; height: 137px; --fade-gradient: linear-gradient(to bottom, #f0f0f900, #f6f6fb 93.802%); }
+.case-fade--finance { left: -41px; top: 190px; width: 622px; height: 210px; --fade-gradient: linear-gradient(182.94174286deg, #d9eaff00 9.9113%, #eaf3ff 93.607%); }
+.case-fade-wrap--rent { left: -48px; top: 272px; width: 630.462px; height: 182.885px; }
+.case-fade--rent { position: relative; width: 622.151px; height: 138.978px; flex: none; transform: rotate(4.08deg); --fade-gradient: linear-gradient(to bottom, #d39dff00, #d39dff 93.802%); }
+.case-card__title { position: absolute; z-index: 4; left: 42px; top: 324px; width: 344px; margin: 0; font-family: "Golos Text", sans-serif; font-size: 20px; font-weight: 500; line-height: 24px; letter-spacing: 0; color: #000; }
+.case-card__title--florist { width: 370px; }
+.case-card__title--finance { width: 467px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .case-art:has(> .case-phone:hover) .case-phone,
+  .case-art:has(> .case-laptop:hover) .case-laptop { transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .case-card:focus-visible .case-phone { transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-phone, .case-laptop { transition: none; }
+}
+@media (max-width: 650px) {
+  .cases { grid-template-columns: 1fr; gap: 20px; width: calc(100% - 32px); }
+}
+
+/* Figma 1:539: frosted overlay for case studies still being written. */
+.case-overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: #ffffff87;
+  backdrop-filter: blur(10.7px);
+  -webkit-backdrop-filter: blur(10.7px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+.case-overlay__label {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + .5px);
+  background: #000;
+  max-width: calc(100% - 32px);
+  transform: translate3d(var(--case-label-x, 0px), var(--case-label-y, 0px), 0) translate(-50%, -50%);
+  transition: none;
+  pointer-events: none;
+}
+[data-case-pending]:is(:hover, :focus-within) .case-overlay { opacity: 1; visibility: visible; }
+@media (hover: none), (pointer: coarse) {
+  [data-case-pending] .case-overlay { opacity: 1; visibility: visible; }
+}
+@media (max-width: 650px) {
+  .case-overlay__label { font-size: 14px; line-height: 18px; padding: 16px 24px; }
+}
