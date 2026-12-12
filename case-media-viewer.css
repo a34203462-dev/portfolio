@@ -72,7 +72,7 @@ html.case-media-is-open, .case-media-is-open body { overflow: hidden; overscroll
   transform: none;
 }
 .case-media-viewer__canvas > img { user-select: none; -webkit-user-drag: none; }
-.case-media-viewer__canvas > video { border-radius: 22px; pointer-events: none; object-fit: cover; object-position: center; }
+.case-media-viewer__canvas > video { border-radius: 22px; pointer-events: none; object-fit: contain; object-position: center; }
 .case-media-viewer__canvas > video::-webkit-media-controls { display: none !important; }
 .case-media-viewer__tools {
   position: absolute;

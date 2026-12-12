@@ -80,9 +80,8 @@ export function mountCaseMediaViewer() {
     const height = media.naturalHeight || active.source.naturalHeight || media.videoHeight || active.source.videoHeight || 1;
     const availableWidth = Math.max(1, viewport.clientWidth - 32);
     const availableHeight = Math.max(1, viewport.clientHeight - 32);
-    // The source film is square with a portrait phone in its centre. Crop only
-    // its side background in the viewer; never rotate the film or the screen.
-    const displayWidth = active.video ? Math.min(width, height * 9 / 16) : width;
+    // Preserve the original media proportions in the enlarged view.
+    const displayWidth = width;
     const ratio = Math.min(availableWidth / displayWidth, availableHeight / height);
     canvas.style.width = `${displayWidth * ratio * active.zoom}px`;
     canvas.style.height = `${height * ratio * active.zoom}px`;

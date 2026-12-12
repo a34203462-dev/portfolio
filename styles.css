@@ -191,7 +191,7 @@ img { display: block; }
   .brand { gap: 5px; }
   .brand__name { font-size: 18px; }
   .brand__portrait { width: 22px; height: 28px; }
-  .site-header.is-compact { width: calc(100% - 28px); top: 15px; padding: 0 0 0 15px; height: 40px; border-radius: 999px; }
+  .site-header.is-compact { width: calc(100% - 28px); top: 7px; padding: 8px 8px 8px 15px; height: 56px; border-radius: 999px; }
   .is-compact .resume-link { font-size: 16px; }
   .is-compact .header__contact-desktop { display: none; }
   .is-compact .header__contact-mobile { display: inline; }
