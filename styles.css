@@ -32,7 +32,7 @@ img { display: block; }
 .brand:hover .brand__portrait img, .brand:focus-visible .brand__portrait img { filter: brightness(0); }
 .brand__portrait::after { content: ""; mask: url("assets/b3da1ca6ff432762.png") center / 100% 100% no-repeat; -webkit-mask: url("assets/b3da1ca6ff432762.png") center / 100% 100% no-repeat; opacity: 0; transition: opacity .4s ease; }
 .header__right { display: flex; align-items: center; }
-.header__mobile-contact { display: none; }
+.header__mobile-contact, .header__contact-mobile { display: none; }
 .location { display: flex; align-items: center; gap: 10px; max-width: 123px; opacity: 1; visibility: visible; white-space: nowrap; font-weight: 500; line-height: 22px; cursor: default; transition: max-width .65s var(--ease), opacity .25s, visibility .25s; }
 .location__pin { display: block; position: relative; width: 24px; height: 24px; flex-shrink: 0; }
 .header__contact { max-width: 0; padding: 0; opacity: 0; visibility: hidden; overflow: hidden; font-size: 14px; line-height: 18px; height: 42px; margin-left: 0; transition: max-width .65s var(--ease), padding .65s var(--ease), opacity .35s, margin-left .65s var(--ease), visibility .35s, transform .35s; }
@@ -191,9 +191,12 @@ img { display: block; }
   .brand { gap: 5px; }
   .brand__name { font-size: 18px; }
   .brand__portrait { width: 22px; height: 28px; }
-  .site-header.is-compact { width: calc(100% - 24px); top: 12px; padding: 10px 10px 10px 18px; height: 58px; border-radius: 999px; }
+  .site-header.is-compact { width: calc(100% - 28px); top: 15px; padding: 0 0 0 15px; height: 40px; border-radius: 999px; }
+  .is-compact .resume-link { font-size: 16px; }
+  .is-compact .header__contact-desktop { display: none; }
+  .is-compact .header__contact-mobile { display: inline; }
   .is-compact .brand { display: none; }
-  .is-compact .header__contact { margin-left: 0; padding: 10px 18px; height: 38px; font-size: 12px; }
+  .is-compact .header__contact { margin-left: 0; padding: 0 32px; height: 40px; font-size: 16px; line-height: 19px; }
   /* The unscrolled mobile header follows Figma; the compact header keeps its controls. */
   .site-header:not(.is-compact) { top: 14px; padding-left: 9px; }
   .site-header:not(.is-compact) .resume-link,

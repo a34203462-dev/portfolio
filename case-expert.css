@@ -84,14 +84,13 @@ html.expert-is-open, .expert-is-open body { overflow: hidden; }
 .expert-carousel__arrow:active:not(:disabled) { transform: scale(.94); }
 .expert-carousel__arrow:disabled { cursor: default; }
 .expert-carousel__arrow img { max-width: none; pointer-events: none; }
-.expert-case__video { position: relative; width: 100%; margin: 0; aspect-ratio: 1; background: #f4f4f4; border-radius: 36px; overflow: hidden; }
-.expert-case__video video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
-.expert-video-toggle { position: absolute; right: 16px; bottom: 16px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid #0000000a; border-radius: 50%; background: #ffffffe6; color: #242424; cursor: pointer; }
-.expert-video-toggle[hidden] { display: none; }
-.expert-video-toggle svg { fill: currentColor; }
-.expert-video-toggle__pause, .expert-video-toggle[data-playing="true"] .expert-video-toggle__play { display: none; }
-.expert-video-toggle[data-playing="true"] .expert-video-toggle__pause { display: block; }
-.expert-video-toggle:hover { background: #fff; }
+.expert-case__video { --expert-video-radius: 36px; position: relative; width: 100%; margin: 0; aspect-ratio: 1; background: #f4f4f4; isolation: isolate; }
+/* Clip the video layer itself as well as its wrapper, including Android's promoted layer. */
+.expert-case__video, .expert-case__video video { border-radius: var(--expert-video-radius); overflow: hidden; overflow: clip; clip-path: inset(0 round var(--expert-video-radius)); }
+.expert-case__video video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.expert-case__video video::-webkit-media-controls,
+.expert-case__video video::-webkit-media-controls-enclosure,
+.expert-case__video video::-webkit-media-controls-overlay-play-button { display: none !important; }
 .expert-media--alternatives { aspect-ratio: 664 / 336; background: #f4f4f4; }
 .expert-alternatives { height: 600px; background: #f4f4f4; }
 .expert-alternatives__card { position: absolute; width: 194px; height: 420px; border: 5px solid white; border-radius: 20px; box-shadow: 0 4px 20px #0000001a; }
@@ -124,7 +123,8 @@ html.expert-is-open, .expert-is-open body { overflow: hidden; }
   .expert-case__heading h1 { font-size: clamp(24px, 6.3vw, 32px); }
   .expert-case__body { padding: 0 22px; margin-top: 36px; gap: 32px; }
   .expert-case__section { gap: 16px; }
-  .expert-media, .expert-case__video { border-radius: 22px; }
+  .expert-media { border-radius: 22px; }
+  .expert-case__video { --expert-video-radius: 22px; }
   .expert-case__hero-space { padding: 0; }
   .expert-carousel__arrows { left: 10px; right: 10px; bottom: 10px; }
   .expert-case__footer { margin: 72px 24px 0; gap: 32px; }

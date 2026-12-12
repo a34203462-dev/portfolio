@@ -1,43 +1,49 @@
 /** Keep the case film quiet and only play it while the user is looking at it. */
 export function mountExpertVideo(dialog) {
   const video = dialog.querySelector('[data-expert-video]');
-  const button = dialog.querySelector('[data-expert-video-toggle]');
-  if (!video || !button) return { open() {}, close() {} };
+  if (!video) return { open() {}, close() {} };
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let visible = false;
   let active = false;
-  let userPaused = false;
-  video.controls = false;
-  button.hidden = false;
 
-  function updateButton() {
-    button.dataset.playing = String(!video.paused);
-    button.setAttribute('aria-label', video.paused ? 'Воспроизвести видео прототипа' : 'Приостановить видео прототипа');
+  function configureInline() {
+    video.controls = false;
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.disablePictureInPicture = true;
+    video.disableRemotePlayback = true;
+    video.setAttribute('controlslist', 'nodownload nofullscreen noremoteplayback noplaybackrate');
+    video.setAttribute('x-webkit-airplay', 'deny');
+  }
+  function canPlay() {
+    return active && visible && dialog.open && !dialog.classList.contains('is-closing') &&
+      !document.hidden && video.dataset.mediaViewerActive !== 'true' && !reducedMotion.matches && !video.error;
   }
   function sync() {
-    if (active && visible && !document.hidden && video.dataset.mediaViewerActive !== 'true' && !reducedMotion.matches && !userPaused) {
-      video.play().catch(updateButton);
-    } else video.pause();
+    if (canPlay()) video.play().catch(() => {});
+    else video.pause();
   }
   const observer = new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting && entries[0].intersectionRatio >= 0.45;
     sync();
   }, { root: dialog, threshold: [0, 0.45] });
-  video.addEventListener('play', updateButton);
-  video.addEventListener('pause', updateButton);
-  video.addEventListener('case-media-viewer-restore', event => {
-    userPaused = event.detail.paused;
-    updateButton();
+  // A pending play promise or viewer restore must not restart a hidden inline film.
+  video.addEventListener('play', () => {
+    if (!canPlay()) video.pause();
   });
-  video.addEventListener('error', () => { video.controls = true; button.hidden = true; });
-  button.addEventListener('click', () => {
-    userPaused = !video.paused;
-    if (video.paused) video.play().catch(updateButton);
-    else video.pause();
+  video.addEventListener('case-media-viewer-restore', () => {
+    configureInline();
+    sync();
+  });
+  video.addEventListener('error', () => {
+    video.controls = false;
+    video.pause();
   });
   reducedMotion.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
-  updateButton();
+  configureInline();
   return {
     open() {
       if (active) return;
