@@ -26,11 +26,16 @@ img { display: block; }
 .resume-link { font-weight: 500; line-height: 19px; flex-shrink: 0; }
 .brand { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 15px; padding: 0; flex-shrink: 0; }
 .brand__name { color: #363636; font-size: 20px; line-height: 20px; padding-inline: .1em; margin-inline: -.1em; }
-.brand__portrait { position: relative; overflow: hidden; width: 28px; height: 35px; }
+.brand__portrait { --rabbit: url("assets/b3da1ca6ff432762.png"); position: relative; overflow: hidden; width: 28px; height: 35px; }
 .brand__portrait img, .brand__portrait::after { position: absolute; width: 145.65%; height: 115.52%; max-width: none; left: -26.09%; top: -5.17%; }
 .brand__portrait img { transition: filter .4s ease; }
 .brand:hover .brand__portrait img, .brand:focus-visible .brand__portrait img { filter: brightness(0); }
-.brand__portrait::after { content: ""; mask: url("assets/b3da1ca6ff432762.png") center / 100% 100% no-repeat; -webkit-mask: url("assets/b3da1ca6ff432762.png") center / 100% 100% no-repeat; opacity: 0; transition: opacity .4s ease; }
+.brand__portrait::after { content: ""; -webkit-mask: var(--rabbit) center / 100% 100% no-repeat; mask: var(--rabbit) center / 100% 100% no-repeat; opacity: 0; transition: opacity .4s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The SVG includes room for the waving ears and ribbon around the original 28 × 35 slot. */
+  .brand__portrait { --rabbit: url("assets/rabbit-dance.svg"); overflow: visible; }
+  .brand__portrait img, .brand__portrait::after { width: 36px; height: 39px; left: -5.5px; top: -2px; }
+}
 .header__right { display: flex; align-items: center; }
 .header__mobile-contact, .header__contact-mobile { display: none; }
 .location { display: flex; align-items: center; gap: 10px; max-width: 123px; opacity: 1; visibility: visible; white-space: nowrap; font-weight: 500; line-height: 22px; cursor: default; transition: max-width .65s var(--ease), opacity .25s, visibility .25s; }
