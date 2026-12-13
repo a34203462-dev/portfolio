@@ -11,9 +11,11 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="cases.css">
   <link rel="stylesheet" href="case-expert.css">
+  <link rel="stylesheet" href="case-rent.css">
   <link rel="stylesheet" href="case-media-viewer.css">
   <script type="module" src="main.js"></script>
   <script type="module" src="case-expert.js"></script>
+  <script defer src="case-rent.js"></script>
   <script type="module" src="case-media-viewer.js"></script>
 </head>
 <body>
@@ -22,7 +24,10 @@
     <a class="resume-link rainbow" href="https://drive.google.com/file/d/1uCddd1VM7waWNBSUMLOdFpmNvgoKjj5G/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-node-id="1:307">Моё резюме</a>
     <a class="brand" href="#top" aria-label="Татьяна Андриянова. К началу страницы" data-node-id="1:308">
       <span class="brand__name serif rainbow">я Таня</span>
-      <span class="brand__portrait" data-node-id="1:310"><img src="assets/b3da1ca6ff432762.png" alt="" width="28" height="35"></span>
+      <picture class="brand__portrait" data-node-id="1:310">
+        <source media="(prefers-reduced-motion: no-preference)" srcset="assets/rabbit-dance.svg" type="image/svg+xml">
+        <img src="assets/b3da1ca6ff432762.png" alt="" width="28" height="35">
+      </picture>
     </a>
     <div class="header__right">
       <div class="location" tabindex="0" aria-label="Я в Москве" data-node-id="1:311">
@@ -100,5 +105,6 @@
     </div>
   </footer>
   <!-- CASE_EXPERT -->
+  <!-- CASE_RENT -->
 </body>
 </html>

@@ -1,0 +1,110 @@
+/* Reuse the portfolio's 768px article, heading, spacing, arrows and contacts. */
+.rent-case .case-logo--rent { position: relative; inset: auto; }
+.rent-case .expert-case__body { line-height: 1.4; }
+.rent-case .expert-media { isolation: isolate; margin: 0; }
+.rent-case .expert-case__section, .rent-case .expert-case__intro { overflow-wrap: break-word; }
+.rent-preview { padding: 40px 24px; background: #f0eff2; }
+.rent-preview .rent-case { color: #000; line-height: 22px; }
+@media (min-width: 601px) {
+  .rent-case .expert-case__dog { width: 169.689px; height: 127px; top: -13px; }
+}
+@media (max-width: 600px) {
+  .rent-preview { padding: 10px; }
+  .rent-case .expert-case__thanks { font-size: min(13.2vw, 76px); }
+}
+
+/* Fixed compositions use the same local coordinate system as the case illustrations. */
+.rent-cover { aspect-ratio: 664 / 245; background: #d9beff; }
+.rent-cover .expert-art-scale { height: 245px; background: #d9beff; }
+.rent-cover__right { left: 218.1px; top: -49.9px; }
+.rent-cover__left { left: -276.9px; top: -339.9px; }
+.rent-entries { aspect-ratio: 664 / 384; background: #000; }
+.rent-success { aspect-ratio: 664 / 336; background: #000; }
+.rent-checks { aspect-ratio: 664 / 240; background: #f4f4f4; }
+.rent-pauses { aspect-ratio: 664 / 380; background: #f4f4f4; }
+.rent-phone {
+  position: relative; flex: none;
+  width: 272px; height: 558.184px;
+  background: url(assets/582a53ac7fe71600.png) center / cover no-repeat;
+}
+.rent-phone span {
+  position: absolute; left: 4.04412%; top: 1.61237%; width: 91.91176%; height: 96.7422%;
+  overflow: hidden; border-radius: 16% / 7.40741%; pointer-events: none;
+}
+.rent-phone img {
+  position: absolute; width: 100.12%; height: 100.49%; left: -.06%; top: .03%;
+  max-width: none; -webkit-user-drag: none;
+}
+.rent-phone--crop img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.rent-case [data-rent-art] .rent-phone { position: absolute; }
+.rent-cover__phone { left: 202px; top: 25px; }
+.rent-cover__phone span { left: 10.846px; top: 9.18px; width: 250.307px; height: 280.344px; border-radius: 38.121px; }
+.rent-cover__phone img { width: 100%; height: 193.57%; left: 0; top: 0; }
+.rent-entries__finance { left: 61px; top: 33px; }
+.rent-entries__finance span { height: 369px; border-radius: 38.121px; }
+.rent-entries__finance img { width: 100%; height: 266.69%; left: 0; top: -.08%; }
+.rent-entries__home { left: 346px; top: 88px; }
+.rent-entries__home span { height: 398px; border-radius: 38.121px; }
+.rent-entries__home img, .rent-success__second img { height: 136.34%; top: .04%; }
+.rent-success__first { left: 61px; top: -92px; }
+.rent-success__first span { height: 450px; border-radius: 40px; }
+.rent-success__first img { height: 120.44%; top: -.11%; left: 0; width: 100%; }
+.rent-success__second { left: 346px; top: 41px; }
+.rent-success__second span { height: 398px; border-radius: 40px; }
+.rent-notice, .rent-amount, .rent-alert {
+  font-family: "YS Text", Arial, sans-serif;
+  color: #000000eb; background: white; display: flex; align-items: center;
+  box-shadow: 0 5.05px 20.201px #0000001a;
+}
+.rent-amount { position: absolute; left: 383px; top: 100.6px; width: 234.357px; height: 49px; gap: 10px; padding: 0 10px; border-radius: 12.5px; font-size: 10px; line-height: 12.5px; transform: rotate(-.16deg); }
+.rent-amount div, .rent-notice div { flex: 1; min-width: 0; }
+.rent-amount small { display: block; font-size: .875em; line-height: 1.286; color: #0000008f; margin-top: .143em; }
+.rent-amount__hand { position: absolute; top: 39px; left: 157px; }
+.rent-entries__amount { left: 50px; top: 143px; width: 292.61px; height: 53.61px; transform: none; border-radius: 14.89px; padding: 0 11.91px; gap: 11.91px; font-size: 11.913px; line-height: 14.891px; }
+.rent-entries__amount span { padding: 5.956px 11.913px; border-radius: 8.935px; background: #f3f3f6; font-size: 10.424px; }
+.rent-checks .expert-art-scale { display: grid; grid-template-columns: repeat(2, 288px); gap: 25px; padding: 36px 0 0 30px; }
+.rent-notice { font-size: 11.698px; padding: 1em; gap: 1em; border-radius: 1.25em; }
+.rent-notice span { width: 4em; height: 4em; background: #f3f3f6; border-radius: 1em; display: grid; place-items: center; }
+.rent-notice div { font-size: .875em; line-height: 1.286; }
+.rent-notice b { display: block; font-size: 1.143em; margin-bottom: .25em; line-height: 1.25; }
+.rent-cover__notice { position: absolute; left: 48.81px; top: 151px; width: 212.875px; font-size: 8.667px; }
+.rent-entries__notice { position: absolute; left: 336px; top: 240px; width: 296px; font-size: 12.051px; }
+.rent-alert { position: absolute; left: 27px; top: 28px; width: 273px; border-radius: 18px; padding: 11.115px; flex-direction: column; align-items: stretch; font-size: 11.115px; line-height: 16.672px; }
+.rent-alert:nth-child(2) { left: 236px; top: 100px; }
+.rent-alert:nth-child(3) { left: 456px; top: 34px; }
+.rent-alert img { margin: 18.92px auto 20.61px; }
+.rent-alert b { font: 500 13.893px/18.061px var(--font-body); }
+.rent-alert p { margin: 5.557px 0 13.893px; }
+.rent-alert span { background: #7d24ff; color: white; text-align: center; font: 500 11.115px/38.901px var(--font-body); border-radius: 11.115px; }
+.rent-alert span + span { margin-top: 5.557px; color: #000000eb; background: #f3f3f6; }
+
+/* The strip scrolls independently of the controls. Keep the third phone peeking in. */
+.rent-gallery { --unit: 1px; --inset: 46; background: #000; }
+.rent-gallery--connect { --inset: 55; background: #d9beff; }
+.rent-gallery--errors { background: #f4f4f4; }
+.rent-track {
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; overflow-anchor: none;
+  scrollbar-width: none; -webkit-user-select: none; user-select: none; cursor: grab;
+}
+.rent-track::-webkit-scrollbar { display: none; }
+.rent-track:focus-visible { outline-offset: -3px; border-radius: 36px; }
+.rent-track.is-dragging { cursor: grabbing; }
+.rent-strip {
+  position: relative; display: flex; width: max-content; gap: calc(14 * var(--unit));
+  padding: calc(44 * var(--unit)) calc(var(--inset) * var(--unit)) max(60px, calc(63.816 * var(--unit)));
+}
+.rent-strip .rent-phone { width: calc(272 * var(--unit)); height: calc(558.184 * var(--unit)); }
+.rent-paths { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform: scale(var(--media-scale, 1)); pointer-events: none; }
+.rent-paths img { position: absolute; max-width: none; }
+.rent-gallery .expert-carousel__arrows { left: 16px; right: 14px; bottom: 14px; }
+.rent-gallery--errors .expert-carousel__arrow { background: white; }
+.rent-gallery--errors .expert-carousel__arrow:disabled { background: #d8d8d84d; }
+.rent-gallery--errors .expert-carousel__arrow:not(:disabled):hover { background: white; box-shadow: 0 2px 8px #0001; }
+.rent-gallery .expert-carousel__arrow:focus-visible { outline-offset: 2px; }
+.rent-gallery [data-step="-1"]:not(:disabled) img, .rent-gallery [data-step="1"]:disabled img { transform: rotate(180deg); }
+@media (max-width: 600px) {
+  .rent-gallery { --inset: 28; }
+  .rent-paths { left: calc(-27 * var(--unit)); }
+  .rent-gallery .expert-carousel__arrows { bottom: 10px; left: 10px; right: 10px; }
+}
+html.rent-is-open, .rent-is-open body { overflow: hidden; }
