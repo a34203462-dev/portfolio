@@ -174,6 +174,11 @@ if (caseDialog && caseTrigger) {
 
   previous.addEventListener('click', () => showSlide(slideIndex - 1));
   next.addEventListener('click', () => showSlide(slideIndex + 1));
+  // Keep the case on the image chosen in the full-screen viewer.
+  carousel.addEventListener('expert-slide-select', event => {
+    const index = slides.indexOf(event.target.closest('[data-expert-slide]'));
+    if (index >= 0) showSlide(index, false);
+  });
   carousel.addEventListener('keydown', event => {
     if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
     event.preventDefault();

@@ -1,4 +1,4 @@
-/** Mobile-only image viewer with pinch zoom and one-finger panning. */
+/** Mobile image viewer with swipe navigation, pinch zoom and panning. */
 const MOBILE_QUERY = '(max-width: 600px), (max-width: 1000px) and (hover: none) and (pointer: coarse)';
 const MEDIA = '#expert-case .expert-case__body img[alt]';
 const WRAPPERS = '[data-expert-slide], .expert-hero-art__screen, .expert-alternatives__card';
@@ -8,6 +8,7 @@ let mounted;
 export function mountCaseMediaViewer() {
   if (mounted) return mounted;
   const mobile = matchMedia(MOBILE_QUERY);
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const sources = [...document.querySelectorAll(MEDIA)].filter(media =>
     media.matches('img') && media.alt.trim() && !media.closest('a, button, .case-rec, [data-media-viewer-ignore], .case-soft-scene')
   );
@@ -18,6 +19,7 @@ export function mountCaseMediaViewer() {
   dialog.innerHTML = `
     <button class="case-media-viewer__close" type="button" aria-label="Закрыть просмотр"><span aria-hidden="true">×</span></button>
     <p class="case-media-viewer__hint">Разводи пальцы, чтобы приблизить</p>
+    <div class="case-media-viewer__pages" role="group" aria-label="Схемы" hidden></div>
     <div class="case-media-viewer__viewport"><div class="case-media-viewer__canvas"></div></div>
     <div class="case-media-viewer__tools">
       <button type="button" data-media-zoom="out" aria-label="Уменьшить изображение">−</button>
@@ -33,10 +35,12 @@ export function mountCaseMediaViewer() {
   const fitButton = tools.querySelector('[data-media-zoom="fit"]');
   const status = dialog.querySelector('.case-media-viewer__status');
   const hint = dialog.querySelector('.case-media-viewer__hint');
+  const pages = dialog.querySelector('.case-media-viewer__pages');
   const pointers = new Map();
   let active = null;
   let gesture = null;
   let pinch = null;
+  let swipe = null;
   let closing = false;
 
   function isVisible(source) {
@@ -84,7 +88,7 @@ export function mountCaseMediaViewer() {
     canvas.style.width = `${width * ratio * active.zoom}px`;
     canvas.style.height = `${height * ratio * active.zoom}px`;
     fitButton.textContent = `${Math.round(active.zoom * 100)}%`;
-    hint.textContent = active.zoom > 1 ? 'Перемещай одним пальцем, масштабируй двумя' : 'Разводи пальцы, чтобы приблизить';
+    if (!hint.hidden) hint.textContent = active.zoom > 1 ? 'Перемещай одним пальцем, масштабируй двумя' : 'Разводи пальцы, чтобы приблизить';
     viewport.classList.toggle('is-zoomed', active.zoom > 1);
     tools.querySelector('[data-media-zoom="out"]').disabled = active.zoom <= 1;
     tools.querySelector('[data-media-zoom="in"]').disabled = active.zoom >= MAX_ZOOM;
@@ -106,7 +110,37 @@ export function mountCaseMediaViewer() {
     viewport.scrollTop += imageRect.top + anchor.y * imageRect.height - point.y;
     if (active.zoom === 1) viewport.scrollTop = viewport.scrollLeft = 0;
   }
-  function resetPointers() { pointers.clear(); pinch = null; }
+  function showImage(index) {
+    const source = active.images[index];
+    if (!source || closing || index === active.index) return;
+    const direction = Math.sign(index - (active.index ?? index));
+    const media = document.createElement('img');
+    active.index = index;
+    active.source = source;
+    active.media = media;
+    active.zoom = 1;
+    status.textContent = '';
+    dialog.setAttribute('aria-label', source.alt);
+    media.alt = source.alt;
+    media.draggable = false;
+    media.addEventListener('load', () => { if (active?.media === media) resizeMedia(); }, { once: true });
+    media.addEventListener('error', () => {
+      if (active?.media === media) status.textContent = 'Не удалось загрузить файл';
+    }, { once: true });
+    media.src = source.currentSrc || source.src;
+    canvas.replaceChildren(media);
+    viewport.scrollTop = viewport.scrollLeft = 0;
+    resizeMedia();
+    [...pages.children].forEach((button, i) => button.setAttribute('aria-current', String(i === index)));
+    if (direction) {
+      source.dispatchEvent(new CustomEvent('expert-slide-select', { bubbles: true }));
+      if (!reducedMotion.matches) media.animate([
+        { opacity: .4, transform: `translateX(${direction * 36}px)` },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 240, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    }
+  }
+  function resetPointers() { pointers.clear(); pinch = null; swipe = null; }
   function beginPinch() {
     const [a, b] = [...pointers.values()];
     if (!a || !b || !active) { pinch = null; return; }
@@ -119,6 +153,9 @@ export function mountCaseMediaViewer() {
     event.preventDefault();
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     viewport.setPointerCapture(event.pointerId);
+    // A pinch stays a pinch until every finger lifts, even if it ends at 100%.
+    swipe = pointers.size === 1 && active.zoom === 1 && active.images.length > 1
+      ? { x: event.clientX, y: event.clientY } : null;
     if (pointers.size === 2) beginPinch();
   });
   viewport.addEventListener('pointermove', event => {
@@ -137,7 +174,15 @@ export function mountCaseMediaViewer() {
   });
   function releasePointer(event) {
     if (!pointers.delete(event.pointerId)) return;
+    const start = swipe;
+    swipe = null;
     beginPinch();
+    if (!start || event.type !== 'pointerup' || active?.zoom !== 1) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.5 * Math.abs(dy)) {
+      showImage(active.index + (dx < 0 ? 1 : -1));
+    }
   }
   viewport.addEventListener('pointerup', releasePointer);
   viewport.addEventListener('pointercancel', releasePointer);
@@ -172,13 +217,14 @@ export function mountCaseMediaViewer() {
   }
   function open(source) {
     if (!mobile.matches || active || !sources.includes(source) || !isVisible(source)) return;
-    const media = document.createElement('img');
+    const carousel = source.closest('[data-expert-carousel]');
+    const images = carousel ? sources.filter(image => image.closest('[data-expert-carousel]') === carousel) : [source];
     const scroll = [];
     for (let ancestor = source.parentElement; ancestor; ancestor = ancestor.parentElement) {
       if (ancestor.scrollTop || ancestor.scrollLeft) scroll.push([ancestor, ancestor.scrollTop, ancestor.scrollLeft]);
     }
     const state = {
-      source, media, zoom: 1, scroll, owner: source.closest('dialog'),
+      images, scroll, owner: source.closest('dialog'),
       focus: document.activeElement, windowX: window.scrollX, windowY: window.scrollY,
       historyKey: `media-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`
     };
@@ -194,19 +240,21 @@ export function mountCaseMediaViewer() {
       finishClose({ restoreScroll: false });
     };
     state.owner?.addEventListener('close', state.onOwnerClose);
-    status.textContent = '';
-    dialog.setAttribute('aria-label', source.alt || 'Просмотр изображения');
-    media.alt = source.alt;
-    media.draggable = false;
-    media.src = source.currentSrc || source.src;
-    media.addEventListener('load', () => { if (active === state) resizeMedia(); }, { once: true });
-    media.addEventListener('error', () => { if (active === state) status.textContent = 'Не удалось загрузить файл'; }, { once: true });
-    canvas.replaceChildren(media);
+    hint.hidden = Boolean(carousel);
+    pages.hidden = images.length < 2;
+    pages.replaceChildren();
+    if (!pages.hidden) images.forEach((image, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.setAttribute('aria-label', `Схема ${index + 1} из ${images.length}`);
+      button.addEventListener('click', () => showImage(index));
+      pages.append(button);
+    });
     document.documentElement.classList.add('case-media-is-open');
+    dialog.setAttribute('aria-label', source.alt);
     dialog.showModal();
     closeButton.focus({ preventScroll: true });
-    viewport.scrollTop = viewport.scrollLeft = 0;
-    resizeMedia();
+    showImage(images.indexOf(source));
     try { history.pushState({ ...(history.state || {}), caseMediaViewer: state.historyKey }, '', location.href); }
     catch { state.historyKey = null; }
   }
@@ -241,6 +289,10 @@ export function mountCaseMediaViewer() {
   dialog.addEventListener('cancel', event => { event.preventDefault(); event.stopPropagation(); requestClose(); });
   dialog.addEventListener('keydown', event => {
     if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); requestClose(); }
+    if (active?.images.length > 1 && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+      event.preventDefault();
+      showImage(active.index + (event.key === 'ArrowRight' ? 1 : -1));
+    }
   });
   dialog.addEventListener('close', () => { if (active) finishClose(); });
   closeButton.addEventListener('click', requestClose);

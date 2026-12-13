@@ -42,6 +42,27 @@ html.case-media-is-open, .case-media-is-open body { overflow: hidden; overscroll
 .case-media-viewer__close span { font: 300 32px/1 system-ui, sans-serif; transform: translateY(-2px); }
 .case-media-viewer__hint { position: absolute; top: max(24px, env(safe-area-inset-top)); left: 16px; right: 76px; margin: 0; color: #ffffffb3; font-size: 13px; }
 .case-media-viewer__hint[hidden] { display: none; }
+.case-media-viewer__pages:not([hidden]) {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+}
+.case-media-viewer__pages button {
+  min-width: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.case-media-viewer__pages button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #666;
+}
+.case-media-viewer__pages button[aria-current="true"]::before { background: white; }
 .case-media-viewer__viewport {
   position: absolute;
   inset: calc(64px + env(safe-area-inset-top)) 0 calc(70px + env(safe-area-inset-bottom));
