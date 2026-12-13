@@ -27,6 +27,8 @@
   width: 272px; height: 558.184px;
   background: url(assets/582a53ac7fe71600.png) center / cover no-repeat;
 }
+/* The shared phone frame contains another demo. Hide it while the Rent screen loads. */
+.case-phone__screen--rent, .rent-phone span { background-color: #fff; }
 .rent-phone span {
   position: absolute; left: 4.04412%; top: 1.61237%; width: 91.91176%; height: 96.7422%;
   overflow: hidden; border-radius: 16% / 7.40741%; pointer-events: none;
