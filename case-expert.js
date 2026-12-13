@@ -13,7 +13,7 @@ if (caseDialog && caseTrigger) {
   const definition = note.querySelector('[role="tooltip"]');
   const intro = note.closest('.expert-case__intro');
   const title = document.querySelector('#expert-case-title');
-  const initialPageTitle = document.title;
+  let initialPageTitle;
   const media = [...caseDialog.querySelectorAll('[data-expert-media]')];
   const carousel = caseDialog.querySelector('[data-expert-carousel]');
   const slides = [...carousel.querySelectorAll('[data-expert-slide]')];
@@ -217,7 +217,14 @@ if (caseDialog && caseTrigger) {
     returnFocus = document.activeElement instanceof HTMLElement && document.activeElement !== document.body
       ? document.activeElement : caseTrigger;
     savedScroll = window.scrollY;
+    initialPageTitle = document.title;
     document.documentElement.classList.add('expert-is-open');
+    // Hidden slides must load before the carousel entrance waits for image.decode().
+    carousel.querySelectorAll('img[loading="lazy"]').forEach(image => {
+      image.loading = 'eager';
+    });
+    const video = caseDialog.querySelector('video[data-poster]');
+    if (video && !video.poster) video.poster = video.dataset.poster;
     caseDialog.classList.remove('is-visible', 'is-closing');
     panel.style.setProperty('--expert-motion-origin', '80px');
     caseDialog.showModal();

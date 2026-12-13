@@ -13,7 +13,7 @@ assert template.count("<!-- CASE_RENT -->") == 1
 page = template.replace("<!-- CASES -->", cards).replace("<!-- CASE_EXPERT -->", expert_case)
 page = page.replace("<!-- CASE_RENT -->", rent_case)
 # Keep the case markup, presentation and interactions on matching revisions.
-for attribute, asset in (("href", "styles.css"), ("href", "case-expert.css"), ("src", "main.js"), ("src", "case-expert.js"), ("href", "case-media-viewer.css"), ("src", "case-media-viewer.js"), ("href", "case-rent.css"), ("src", "case-rent.js")):
+for attribute, asset in (("href", "fonts.css"), ("href", "styles.css"), ("href", "case-expert.css"), ("src", "main.js"), ("src", "case-expert.js"), ("href", "case-media-viewer.css"), ("src", "case-media-viewer.js"), ("href", "case-rent.css"), ("src", "case-rent.js")):
     version = sha256((root / asset).read_bytes()).hexdigest()[:12]
     page = page.replace(f'{attribute}="{asset}"', f'{attribute}="{asset}?v={version}"')
 (root / "index.html").write_text(page)

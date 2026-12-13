@@ -26,7 +26,7 @@ img { display: block; }
 .resume-link { font-weight: 500; line-height: 19px; flex-shrink: 0; }
 .brand { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 15px; padding: 0; flex-shrink: 0; }
 .brand__name { color: #363636; font-size: 20px; line-height: 20px; padding-inline: .1em; margin-inline: -.1em; }
-.brand__portrait { --rabbit: url("assets/b3da1ca6ff432762.png"); position: relative; overflow: hidden; width: 28px; height: 35px; }
+.brand__portrait { --rabbit: url("assets/rabbit-128.png"); position: relative; overflow: hidden; width: 28px; height: 35px; }
 .brand__portrait img, .brand__portrait::after { position: absolute; width: 145.65%; height: 115.52%; max-width: none; left: -26.09%; top: -5.17%; }
 .brand__portrait img { transition: filter .4s ease; }
 .brand:hover .brand__portrait img, .brand:focus-visible .brand__portrait img { filter: brightness(0); }
@@ -196,7 +196,7 @@ img { display: block; }
   .location { gap: 4px; }
   .brand { gap: 5px; }
   .brand__name { font-size: 18px; }
-  .brand__portrait { width: 22px; height: 28px; }
+  .brand__portrait { order: -1; width: 22px; height: 28px; }
   .site-header.is-compact { width: calc(100% - 28px); top: 7px; padding: 8px 8px 8px 15px; height: 56px; border-radius: 999px; }
   .is-compact .resume-link { font-size: 16px; }
   .is-compact .header__contact-desktop { display: none; }

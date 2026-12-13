@@ -98,6 +98,20 @@
   }
 
   panel.querySelectorAll('.rent-gallery').forEach(el => galleries.set(el, mountGallery(el)));
+
+  // Browsers can defer slides outside a horizontal scrollport until the first swipe.
+  // Warm each row as it approaches, including the screens clipped on the right.
+  const upcoming = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      upcoming.unobserve(target);
+      target.querySelectorAll('img[loading="lazy"]').forEach(image => {
+        image.loading = 'eager';
+      });
+    }
+  }, { root: dialog, rootMargin: '900px 0px' });
+  galleries.forEach((_, gallery) => upcoming.observe(gallery));
+
   function sizeArtwork(reset = false) {
     if (!panel.clientWidth) return;
     panel.querySelectorAll('[data-rent-art]').forEach(art => {
