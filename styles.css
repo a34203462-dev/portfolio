@@ -164,9 +164,6 @@ img { display: block; }
 .footer { width: min(1080px, calc(100% - 64px)); margin: 159.276px auto 0; padding-bottom: 125px; }
 .footer__title { position: relative; box-sizing: content-box; font-size: 160px; line-height: 1.2; width: 1051px; max-width: 100%; padding-inline: .12em; margin-left: calc(15px - .12em); }
 .footer__dog { position: absolute; left: 4.31375em; top: .1125em; width: 1.3625em; height: 1.01875em; max-width: none; object-fit: cover; }
-@media (any-hover: hover) and (prefers-reduced-motion: no-preference) {
-  .footer__dog:hover, .expert-case__dog:hover { content: url("assets/dog-wave.svg"); }
-}
 .footer__links { margin-top: 76px; display: flex; align-items: center; gap: 66px; }
 .footer__email-wrap { position: relative; flex-shrink: 0; }
 .footer__email { appearance: none; padding: 0; border: 0; background: none; color: inherit; font: 500 16px/22px var(--font-body); text-align: left; cursor: pointer; }
