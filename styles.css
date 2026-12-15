@@ -26,15 +26,17 @@ img { display: block; }
 .resume-link { font-weight: 500; line-height: 19px; flex-shrink: 0; }
 .brand { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 15px; padding: 0; flex-shrink: 0; }
 .brand__name { color: #363636; font-size: 20px; line-height: 20px; padding-inline: .1em; margin-inline: -.1em; }
-.brand__portrait { --rabbit: url("assets/rabbit-128.png"); position: relative; overflow: hidden; width: 28px; height: 35px; }
-.brand__portrait img, .brand__portrait::after { position: absolute; width: 145.65%; height: 115.52%; max-width: none; left: -26.09%; top: -5.17%; }
-.brand__portrait img { transition: filter .4s ease; }
-.brand:hover .brand__portrait img, .brand:focus-visible .brand__portrait img { filter: brightness(0); }
-.brand__portrait::after { content: ""; -webkit-mask: var(--rabbit) center / 100% 100% no-repeat; mask: var(--rabbit) center / 100% 100% no-repeat; opacity: 0; transition: opacity .4s ease; }
+.brand-filters { position: absolute; pointer-events: none; }
+.brand__portrait { position: relative; overflow: hidden; width: 28px; height: 35px; }
+.brand__portrait img { position: absolute; width: 145.65%; height: 115.52%; max-width: none; left: -26.09%; top: -5.17%; }
+.brand:hover .brand__portrait img, .brand:focus-visible .brand__portrait img { filter: url(#rabbit-tint); }
+.brand__colors { animation: rabbit-rainbow-drift 5s linear infinite paused; }
+.brand:hover .brand__colors, .brand:focus-visible .brand__colors { animation-play-state: running; }
+@keyframes rabbit-rainbow-drift { to { transform: translateX(-72px); } }
 @media (prefers-reduced-motion: no-preference) {
   /* The SVG includes room for the waving ears and ribbon around the original 28 × 35 slot. */
-  .brand__portrait { --rabbit: url("assets/rabbit-dance.svg"); overflow: visible; }
-  .brand__portrait img, .brand__portrait::after { width: 36px; height: 39px; left: -5.5px; top: -2px; }
+  .brand__portrait { overflow: visible; }
+  .brand__portrait img { width: 36px; height: 39px; left: -5.5px; top: -2px; }
 }
 .header__right { display: flex; align-items: center; }
 .header__mobile-contact, .header__contact-mobile { display: none; }
@@ -92,10 +94,9 @@ img { display: block; }
 .symbol img { transform: rotate(var(--symbol-angle, 0deg)); }
 
 /* One repeating tile travels its full width, so every loop joins seamlessly. */
-.rainbow, .brand__portrait::after { background-image: var(--rainbow-gradient); background-size: 200% 100%; background-repeat: repeat-x; background-position: 0% 50%; animation: rainbow-drift 5s linear infinite paused; }
+.rainbow { background-image: var(--rainbow-gradient); background-size: 200% 100%; background-repeat: repeat-x; background-position: 0% 50%; animation: rainbow-drift 5s linear infinite paused; }
 .rainbow { background-clip: text; -webkit-background-clip: text; color: var(--ink); transition: color .4s ease; }
 .rainbow:hover, .rainbow:focus-visible, .location:hover .rainbow, .location:focus-visible .rainbow, .brand:hover .rainbow, .brand:focus-visible .rainbow { color: transparent; animation-play-state: running; }
-.brand:hover .brand__portrait::after, .brand:focus-visible .brand__portrait::after { opacity: 1; animation-play-state: running; }
 @keyframes rainbow-drift { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
 .hero__copy.rainbow { background-image: none; animation: none; }
 .hero__copy:hover :is(.hero__word, .hero__glyph) { color: transparent; animation-play-state: running; }
