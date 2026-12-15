@@ -26,17 +26,20 @@ img { display: block; }
 .resume-link { font-weight: 500; line-height: 19px; flex-shrink: 0; }
 .brand { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 15px; padding: 0; flex-shrink: 0; }
 .brand__name { color: #363636; font-size: 20px; line-height: 20px; padding-inline: .1em; margin-inline: -.1em; }
-.brand-filters { position: absolute; pointer-events: none; }
 .brand__portrait { position: relative; overflow: hidden; width: 28px; height: 35px; }
-.brand__portrait img { position: absolute; width: 145.65%; height: 115.52%; max-width: none; left: -26.09%; top: -5.17%; }
-.brand:hover .brand__portrait img, .brand:focus-visible .brand__portrait img { filter: url(#rabbit-tint); }
+.brand__portrait svg { position: absolute; width: 145.65%; height: 115.52%; max-width: none; left: -26.09%; top: -5.17%; }
+.brand__rabbit-motion, .brand__rabbit-tint { display: none; }
+.brand:is(:hover, :focus-visible) .brand__rabbit-original { display: none; }
+.brand:is(:hover, :focus-visible) .brand__rabbit-tint { display: inline; }
 .brand__colors { animation: rabbit-rainbow-drift 5s linear infinite paused; }
 .brand:hover .brand__colors, .brand:focus-visible .brand__colors { animation-play-state: running; }
 @keyframes rabbit-rainbow-drift { to { transform: translateX(-72px); } }
 @media (prefers-reduced-motion: no-preference) {
   /* The SVG includes room for the waving ears and ribbon around the original 28 × 35 slot. */
+  .brand__rabbit-still { display: none; }
+  .brand__rabbit-motion { display: inline; }
   .brand__portrait { overflow: visible; }
-  .brand__portrait img { width: 36px; height: 39px; left: -5.5px; top: -2px; }
+  .brand__portrait svg { width: 36px; height: 39px; left: -5.5px; top: -2px; }
 }
 .header__right { display: flex; align-items: center; }
 .header__mobile-contact, .header__contact-mobile { display: none; }

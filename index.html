@@ -8,7 +8,7 @@
   <title>Татьяна Андриянова, продуктовый дизайнер</title>
   <link rel="icon" type="image/png" sizes="128x128" href="assets/rabbit-128.png">
   <link rel="stylesheet" href="fonts.css?v=01ea820e8eae">
-  <link rel="stylesheet" href="styles.css?v=eecce76b4e40">
+  <link rel="stylesheet" href="styles.css?v=c7f4818173c0">
   <link rel="stylesheet" href="cases.css">
   <link rel="stylesheet" href="case-expert.css?v=96ccb8d18f38">
   <link rel="stylesheet" href="case-rent.css?v=ace3153426a4">
@@ -23,29 +23,31 @@
   <header class="site-header" data-node-id="1:306">
     <a class="resume-link rainbow" href="https://drive.google.com/file/d/1j48kQPtzKOHUbphX0UKKx8ao37DdQC0z/view?usp=sharing" target="_blank" rel="noopener noreferrer" data-node-id="1:307">Моё резюме</a>
     <a class="brand" href="#top" aria-label="Татьяна Андриянова. К началу страницы" data-node-id="1:308">
-      <svg class="brand-filters" width="0" height="0" aria-hidden="true" focusable="false">
-        <defs>
-          <linearGradient id="rabbit-colors" gradientUnits="userSpaceOnUse" x2="72" spreadMethod="repeat">
-            <stop offset="12%" stop-color="#020202"/><stop offset="22%" stop-color="#523852"/>
-            <stop offset="30%" stop-color="#a472dd"/><stop offset="37%" stop-color="#398ded"/>
-            <stop offset="43%" stop-color="#37b887"/><stop offset="49%" stop-color="#d0a244"/>
-            <stop offset="55%" stop-color="#ed7796"/><stop offset="64%" stop-color="#3b2837"/>
-            <stop offset="75%" stop-color="#020202"/>
-          </linearGradient>
-          <svg id="rabbit-swatch" width="36" height="39" viewBox="0 0 36 39">
-            <rect class="brand__colors" width="108" height="39" fill="url(#rabbit-colors)"/>
-          </svg>
-          <filter id="rabbit-tint" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-            <feImage href="#rabbit-swatch" preserveAspectRatio="none"/>
-            <feComposite in2="SourceAlpha" operator="in"/>
-          </filter>
-        </defs>
-      </svg>
       <span class="brand__name serif rainbow">я Таня</span>
-      <picture class="brand__portrait" data-node-id="1:310">
-        <source media="(prefers-reduced-motion: no-preference)" srcset="assets/rabbit-dance.svg" type="image/svg+xml">
-        <img src="assets/rabbit-128.png" alt="" width="28" height="35">
-      </picture>
+      <span class="brand__portrait" aria-hidden="true" data-node-id="1:310">
+        <svg viewBox="0 0 36 39" width="36" height="39" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <g id="rabbit-frame">
+              <image class="brand__rabbit-still" href="assets/rabbit-128.png" width="36" height="39" preserveAspectRatio="none"/>
+              <image class="brand__rabbit-motion" href="assets/rabbit-dance.svg" width="36" height="39" preserveAspectRatio="none"/>
+            </g>
+            <mask id="rabbit-mask" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="36" height="39">
+              <use href="#rabbit-frame"/>
+            </mask>
+            <linearGradient id="rabbit-colors" gradientUnits="userSpaceOnUse" x2="72" spreadMethod="repeat">
+              <stop offset="12%" stop-color="#020202"/><stop offset="22%" stop-color="#523852"/>
+              <stop offset="30%" stop-color="#a472dd"/><stop offset="37%" stop-color="#398ded"/>
+              <stop offset="43%" stop-color="#37b887"/><stop offset="49%" stop-color="#d0a244"/>
+              <stop offset="55%" stop-color="#ed7796"/><stop offset="64%" stop-color="#3b2837"/>
+              <stop offset="75%" stop-color="#020202"/>
+            </linearGradient>
+          </defs>
+          <use class="brand__rabbit-original" href="#rabbit-frame"/>
+          <g class="brand__rabbit-tint" mask="url(#rabbit-mask)">
+            <rect class="brand__colors" width="108" height="39" fill="url(#rabbit-colors)"/>
+          </g>
+        </svg>
+      </span>
     </a>
     <div class="header__right">
       <div class="location" tabindex="0" aria-label="Я в Москве" data-node-id="1:311">
