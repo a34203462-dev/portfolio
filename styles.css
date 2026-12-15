@@ -27,7 +27,7 @@ img { display: block; }
 .brand { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 15px; padding: 0; flex-shrink: 0; }
 .brand__name { color: #363636; font-size: 20px; line-height: 20px; padding-inline: .1em; margin-inline: -.1em; }
 .brand__portrait { position: relative; overflow: hidden; width: 28px; height: 35px; }
-.brand__portrait svg { position: absolute; width: 145.65%; height: 115.52%; max-width: none; left: -26.09%; top: -5.17%; }
+.brand__portrait svg { position: absolute; overflow: visible; width: 145.65%; height: 115.52%; max-width: none; left: -26.09%; top: -5.17%; }
 .brand__rabbit-motion, .brand__rabbit-tint { display: none; }
 .brand:is(:hover, :focus-visible) .brand__rabbit-original { display: none; }
 .brand:is(:hover, :focus-visible) .brand__rabbit-tint { display: inline; }
