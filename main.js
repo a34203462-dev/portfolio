@@ -56,3 +56,44 @@ mountMapPin(pinHost, { trigger: document.querySelector('.location') });
 mountPageMotion();
 mountCaseOverlays();
 mountEmailCopy();
+
+// The green stop sits at 43% of a gradient twice the width of the text.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+for (const text of document.querySelectorAll('.rainbow')) {
+  const trigger = text.closest('.brand, .location') || text;
+  const rabbit = trigger.querySelector('.brand__portrait svg');
+  let x;
+  let target;
+  let animation;
+
+  let lastFrame;
+  function follow(now) {
+    // Smooth over 135 ms regardless of the display refresh rate.
+    const elapsed = Math.max(0, now - lastFrame);
+    lastFrame = now;
+    x += (target - x) * (1 - Math.exp(-elapsed / 135));
+    if (Math.abs(target - x) < 0.001) x = target;
+    text.style.setProperty('--rainbow-shift', (x - 0.86) * text.clientWidth + 'px');
+    if (rabbit) rabbit.style.setProperty('--rabbit-shift', (x * 36 - 31) + 'px');
+    animation = x === target ? 0 : requestAnimationFrame(follow);
+  }
+
+  function track(event) {
+    if (event.pointerType === 'touch' || reducedMotion.matches) return;
+    const rect = text.getBoundingClientRect();
+    target = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    if (x === undefined) x = target;
+    if (!animation) {
+      lastFrame = performance.now();
+      animation = requestAnimationFrame(follow);
+    }
+  }
+
+  trigger.addEventListener('pointerenter', track);
+  trigger.addEventListener('pointermove', track);
+  trigger.addEventListener('pointerleave', () => {
+    cancelAnimationFrame(animation);
+    animation = 0;
+    x = undefined;
+  });
+}

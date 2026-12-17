@@ -31,9 +31,7 @@ img { display: block; }
 .brand__rabbit-motion, .brand__rabbit-tint { display: none; }
 .brand:is(:hover, :focus-visible) .brand__rabbit-original { display: none; }
 .brand:is(:hover, :focus-visible) .brand__rabbit-tint { display: inline; }
-.brand__colors { animation: rabbit-rainbow-drift 5s linear infinite paused; }
-.brand:hover .brand__colors, .brand:focus-visible .brand__colors { animation-play-state: running; }
-@keyframes rabbit-rainbow-drift { to { transform: translateX(-72px); } }
+.brand__colors { transform: translateX(var(--rabbit-shift, -13px)); }
 @media (prefers-reduced-motion: no-preference) {
   /* The SVG includes room for the waving ears and ribbon around the original 28 × 35 slot. */
   .brand__rabbit-still { display: none; }
@@ -68,11 +66,11 @@ img { display: block; }
   background-image: var(--rainbow-gradient);
   background-size: calc(var(--hero-gradient-width, 519px) * 2) 100%;
   background-repeat: repeat-x;
-  background-position: calc(-1 * var(--hero-word-x, 0px)) 50%;
+  background-position: calc(var(--rainbow-shift, -186px) - var(--hero-word-x, 0px)) 50%;
   background-clip: text;
   -webkit-background-clip: text;
   color: var(--ink);
-  animation: hero-rainbow-drift 5s linear infinite paused;
+
   transition: color .4s ease;
 }
 .hero__word { position: relative; }
@@ -96,17 +94,16 @@ img { display: block; }
 .symbol::before { content: ""; position: absolute; inset: -20px; }
 .symbol img { transform: rotate(var(--symbol-angle, 0deg)); }
 
-/* One repeating tile travels its full width, so every loop joins seamlessly. */
-.rainbow { background-image: var(--rainbow-gradient); background-size: 200% 100%; background-repeat: repeat-x; background-position: 0% 50%; animation: rainbow-drift 5s linear infinite paused; }
-.rainbow { background-clip: text; -webkit-background-clip: text; color: var(--ink); transition: color .4s ease; }
-.rainbow:hover, .rainbow:focus-visible, .location:hover .rainbow, .location:focus-visible .rainbow, .brand:hover .rainbow, .brand:focus-visible .rainbow { color: transparent; animation-play-state: running; }
-@keyframes rainbow-drift { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
-.hero__copy.rainbow { background-image: none; animation: none; }
-.hero__copy:hover :is(.hero__word, .hero__glyph) { color: transparent; animation-play-state: running; }
-@keyframes hero-rainbow-drift {
-  from { background-position: calc(-1 * var(--hero-word-x, 0px)) 50%; }
-  to { background-position: calc(-2 * var(--hero-gradient-width, 519px) - var(--hero-word-x, 0px)) 50%; }
+.rainbow {
+  background: var(--rainbow-gradient) var(--rainbow-shift, 36%) 50% / 200% 100% repeat-x;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: var(--ink);
+  transition: color .4s ease;
 }
+.rainbow:is(:hover, :focus-visible), :is(.location, .brand):is(:hover, :focus-visible) .rainbow { color: transparent; }
+.hero__copy.rainbow { background-image: none; }
+.hero__copy:hover :is(.hero__word, .hero__glyph) { color: transparent; }
 @keyframes hero-rainbow-intro {
   0% { background-position: calc(-1 * var(--hero-word-x, 0px)) 50%; color: var(--ink); }
   12%, 85% { color: transparent; }
