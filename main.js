@@ -1,5 +1,5 @@
 import { mountMapPin } from './interactive-pin.js';
-import { mountPageMotion } from './motion.js?v=photo-entry-1';
+import { mountPageMotion } from './motion.js?v=touch-headings-1';
 import { mountCaseOverlays } from './case-overlays.js';
 import { mountEmailCopy } from './email-copy.js?v=1';
 

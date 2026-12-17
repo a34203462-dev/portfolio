@@ -50,7 +50,10 @@ export function mountPageMotion() {
     prepare(hero, 'hero', runs);
     hero.style.setProperty('--hero-intro-duration', `${letterDuration + Math.max(0, runs.flatMap(run => run.glyphs).length - 1) * letterStagger}ms`);
   }
-  const headingTargets = [...document.querySelectorAll('.about__heading h2, .footer__title')];
+  // Keep the original headings painted during touch scrolling.
+  const headingTargets = matchMedia('(hover: hover) and (pointer: fine)').matches
+    ? document.querySelectorAll('.about__heading h2, .footer__title')
+    : [];
   for (const target of headingTargets) {
     target.classList.toggle('is-text-entering', !reduced.matches);
     const runs = [];

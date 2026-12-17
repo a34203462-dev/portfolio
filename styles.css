@@ -101,9 +101,12 @@ img { display: block; }
   color: var(--ink);
   transition: color .4s ease;
 }
-.rainbow:is(:hover, :focus-visible), :is(.location, .brand):is(:hover, :focus-visible) .rainbow { color: transparent; }
 .hero__copy.rainbow { background-image: none; }
-.hero__copy:hover :is(.hero__word, .hero__glyph) { color: transparent; }
+/* Touch browsers can keep :hover active long after a tap. */
+@media (hover: hover) and (pointer: fine) {
+  .rainbow:is(:hover, :focus-visible), :is(.location, .brand):is(:hover, :focus-visible) .rainbow { color: transparent; }
+  .hero__copy:hover :is(.hero__word, .hero__glyph) { color: transparent; }
+}
 @keyframes hero-rainbow-intro {
   0% { background-position: calc(-1 * var(--hero-word-x, 0px)) 50%; color: var(--ink); }
   12%, 85% { color: transparent; }
