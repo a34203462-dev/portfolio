@@ -152,7 +152,7 @@ img { display: block; }
 .tarot__position--back { width: 198px; height: 258px; left: 99px; top: 66px; }
 .tarot__position--front { width: 187px; height: 254px; left: 6px; top: 0; }
 .photo-card { position: relative; flex: none; transform: rotate(var(--rotation)); border: 6px solid white; border-radius: 35px; transition: transform .35s var(--ease), filter .35s var(--ease); }
-.tarot__card:hover { transform: rotate(var(--rotation)) scale(1.06); filter: drop-shadow(0 8px 10px #00000024); }
+.photo-card:hover { transform: rotate(var(--rotation)) scale(1.06); filter: drop-shadow(0 8px 10px #00000024); }
 .tarot__position:hover, .tarot__position:focus-within, .photos__position:hover { z-index: 3; }
 .tarot__card { width: 136px; height: 228px; border-width: 3px; border-radius: 30px; }
 .tarot__card > img { border-radius: 27px; }
