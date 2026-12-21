@@ -137,25 +137,32 @@ img { display: block; }
 .cases { margin: 120px auto 0; }
 .about { padding-top: 166px; }
 .about__mobile-break { display: none; }
-.about__heading { display: flex; align-items: center; justify-content: space-between; width: min(900px, calc(100% - 48px)); margin: 0 auto; }
-.about__heading h2 { font-size: 40px; line-height: 48px; text-align: center; font-weight: 800; }
-.about__tarot-copy, .about__personal-copy { font-weight: 500; font-size: 16px; line-height: 22px; text-align: center; padding: 0 16px; }
-.about__tarot-copy { position: relative; top: -24px; margin-top: 87px; }
-.tarot { width: 430px; max-width: 100%; height: 432px; margin: 39px auto 0; position: relative; }
+.about__heading { display: flex; align-items: center; justify-content: space-between; width: 400px; margin: 0 auto; }
+.about__heading h2 { width: 400px; font-size: 40px; line-height: 48px; text-align: left; font-weight: 800; }
+.about > p {
+  width: min(450px, 100% - 40px); margin-inline: auto; padding-left: 50px;
+  box-sizing: content-box; font: 500 16px/22px var(--font-body); text-align: left;
+}
+.about__intro { margin-top: 68px; }
+.about__stars { display: flex; justify-content: space-between; width: min(356px, 75%); margin: clamp(48px, 9vw, 90px) auto 0; }
+.about__tarot-copy { margin-top: clamp(48px, 9vw, 90px); }
+.about__ai { margin-top: 36px; }
+.tarot { width: 300px; height: 324px; margin: 60px auto 0; position: relative; }
 .tarot__position { position: absolute; display: flex; align-items: center; justify-content: center; }
-.tarot__position--back { width: 264.137px; height: 344.889px; left: 155px; top: 88px; }
-.tarot__position--front { width: 249.366px; height: 339.264px; left: 30px; top: 0; }
+.tarot__position--back { width: 198px; height: 258px; left: 99px; top: 66px; }
+.tarot__position--front { width: 187px; height: 254px; left: 6px; top: 0; }
 .photo-card { position: relative; flex: none; transform: rotate(var(--rotation)); border: 6px solid white; border-radius: 35px; transition: transform .35s var(--ease), filter .35s var(--ease); }
-.photo-card:hover { transform: rotate(var(--rotation)) scale(1.06); filter: drop-shadow(0 8px 10px #00000024); }
+.tarot__card:hover { transform: rotate(var(--rotation)) scale(1.06); filter: drop-shadow(0 8px 10px #00000024); }
 .tarot__position:hover, .tarot__position:focus-within, .photos__position:hover { z-index: 3; }
-.tarot__card { width: 181.69px; height: 304.611px; }
+.tarot__card { width: 136px; height: 228px; border-width: 3px; border-radius: 30px; }
+.tarot__card > img { border-radius: 27px; }
 .tarot__caption { position: absolute; z-index: 1; display: inline-flex; align-items: center; justify-content: center; width: max-content; padding: 20px 32px; border-radius: 999px; background: #000; color: #fff; font: 400 16px/19px var(--font-body); white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; translate: 0 8px; transform: translateY(-50%); transition: opacity .3s var(--ease), translate .4s var(--ease), visibility .3s; }
-.tarot__position--front .tarot__caption { right: calc(100% - 16px); top: 215.5px; }
-.tarot__position--back .tarot__caption { left: 250px; top: 211.5px; }
-.tarot__card:hover + .tarot__caption, .tarot__card:focus-visible + .tarot__caption { opacity: 1; visibility: visible; translate: 0 0; }
+.tarot__position--front .tarot__caption { right: calc(100% - 16px); top: 161px; }
+.tarot__position--back .tarot__caption { left: 187px; top: 159px; }
+.tarot__position:is(:hover,:focus-within) .tarot__caption { opacity: 1; visibility: visible; translate: 0 0; }
 .photo-card > img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: cover; border-radius: 29px; }
-.about__personal-copy { margin-top: 97px; }
-.photos { position: relative; width: 315.558px; height: 135.724px; margin: 60px auto 0; }
+.about__personal-copy { margin-top: 60px; }
+.photos { position: relative; width: 315.558px; height: 135.724px; margin: 64px auto 0; }
 .photos__position { position: absolute; display: flex; align-items: center; justify-content: center; }
 .photos__position--gym { width: 135.555px; height: 135.555px; right: 0; top: .17px; }
 .photos__position--sketch { width: 130.375px; height: 130.375px; left: 92.54px; top: 0; }
@@ -182,7 +189,7 @@ img { display: block; }
   .footer__title { font-size: clamp(80px, 11.43vw, 160px); width: auto; margin-inline: -.12em; }
 }
 @media (max-width: 1000px) {
-  .tarot__position .tarot__caption { top: auto; bottom: 0; left: 50%; right: auto; padding: 14px 22px; font-size: 14px; transform: translate(-50%, calc(100% + 10px)); }
+  .tarot__position .tarot__caption { padding: 14px 20px; font-size: 14px; max-width: calc(50vw - 156px); white-space: normal; text-align: center; text-wrap: balance; }
 }
 @media (max-width: 900px) {
   .site-header { top: 28px; }
@@ -233,18 +240,25 @@ img { display: block; }
   /* Figma 39:8782: about and contact composition at 393px. */
   .about__mobile-break { display: inline; }
   .about__desktop-break { display: none; }
-  .about__heading { width: min(279px, calc(100% - 40px)); gap: 12px; }
-  .about__heading h2 { font-size: 24px; line-height: 1.2; }
-  .about__heading > .symbol:first-child, .about__heading > .symbol:last-child { display: none; }
-  .about__tarot-copy, .about__personal-copy { padding: 0; margin-inline: auto; font-size: 16px; line-height: 22px; }
-  .about__tarot-copy { top: 0; width: min(333px, calc(100% - 40px)); margin-top: 30.4px; }
+  .about__heading { width: min(450px, calc(100% - 40px)); gap: 12px; }
+  .about__heading h2 { order: -1; width: auto; margin-right: auto; font-size: 24px; line-height: 1.2; }
+
+  .about > p { padding: 0; }
+  .about__intro { margin-top: 24px; }
+  .about__ai { margin-top: 24px; }
+  .about__tarot-copy { margin-top: 48px; }
   .tarot { width: 259px; margin-top: 52px; height: 278.113px; }
   .tarot__position--front { left: 0; width: 160.204px; height: 217.959px; }
   .tarot__position--back { left: 80.31px; top: 56.54px; width: 169.694px; height: 221.573px; }
-  .tarot__card { width: 116.726px; height: 195.696px; border-width: 3px; border-radius: 20px; }
-  .tarot__card > img { border-radius: 20px; }
-  .tarot__position .tarot__caption { font-size: 12px; line-height: 16px; padding: 12px 16px; }
-  .about__personal-copy { width: min(283px, calc(100% - 40px)); margin-top: 63.887px; }
+  .tarot__card { width: 116.726px; height: 195.696px; border-width: 2px; border-radius: 20px; }
+  .tarot__card > img { border-radius: 18px; }
+  .tarot__position .tarot__caption { font-size: 12px; line-height: 16px; padding: 10px 12px; width: min(154px, 40vw); max-width: none; box-sizing: border-box; }
+  .tarot__position--front .tarot__caption { top: 50%; right: calc(50% + 50vw - 61px - min(154px, 40vw)); }
+  .tarot__position--back .tarot__caption { top: 50%; left: calc(50% + 50vw - 48px - min(154px, 40vw)); }
+  .tarot__card { transition: translate .3s var(--ease), transform .35s var(--ease); }
+  .tarot__position--front:is(:hover,:focus-within) .tarot__card { translate: max(0px, 139px + min(154px, 40vw) - 50vw) 0; }
+  .tarot__position--back:is(:hover,:focus-within) .tarot__card { translate: min(0px, 50vw - 126px - min(154px, 40vw)) 0; }
+  .about__personal-copy { margin-top: 52px; }
   .photos { width: 199.944px; height: 86.003px; margin-top: 38px; }
   .photos__position--gym { width: 85.893px; height: 85.893px; top: .11px; }
   .photos__position--sketch { width: 82.611px; height: 82.611px; left: 58.772px; }
@@ -271,5 +285,35 @@ img { display: block; }
   .symbol img { transform: none; }
   .hero__glyph { transform: none; }
   .hero__copy.is-entering .hero__glyph { opacity: 1; }
-  .photo-card:hover { transform: rotate(var(--rotation)); }
+  .tarot__card:hover { transform: rotate(var(--rotation)); }
 }
+
+.contact-panel {
+  position: fixed; inset: auto; margin: 0; border: 0; padding: 9px;
+  width: min(264px, 100vw - 24px); max-height: calc(100dvh - 24px);
+  background: var(--ink); color: white; border-radius: 36px;
+  transform-origin: top left; box-shadow: 0 12px 35px #0002;
+}
+.contact-panel::backdrop {
+  background: transparent;
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition: backdrop-filter 190ms ease, -webkit-backdrop-filter 190ms ease;
+}
+.contact-panel.is-visible::backdrop {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-panel::backdrop { transition: none; }
+}
+.contact-panel :is(a,button) {
+  display: flex; align-items: center; width: 100%; padding: 0 21px;
+  min-height: 46px; border: 0; border-radius: 24px; cursor: pointer;
+  background: transparent; color: inherit; font: 400 16px/1.2 var(--font-body);
+  transition: background .16s;
+}
+.contact-panel :is(a,button):is(:hover,:focus-visible) { background: #ffffff24; }
+
+.photos__card { border-radius: 32px; }
+.photos__card > img, .photos__crop { border-radius: 26px; }

@@ -1,7 +1,7 @@
 import { mountMapPin } from './interactive-pin.js';
-import { mountPageMotion } from './motion.js?v=touch-headings-1';
+import { mountPageMotion } from './motion.js?v=about-stars-2';
 import { mountCaseOverlays } from './case-overlays.js';
-import { mountEmailCopy } from './email-copy.js?v=1';
+import { mountEmailCopy, copyText } from './email-copy.js?v=2';
 
 const header = document.querySelector('.site-header');
 const contact = header.querySelector('.header__contact');
@@ -97,3 +97,91 @@ for (const text of document.querySelectorAll('.rainbow')) {
     x = undefined;
   });
 }
+
+
+function mountContacts() {
+  const panel = document.createElement('dialog');
+  if (!panel.showModal) return;
+  panel.className = 'contact-panel';
+  panel.setAttribute('aria-label', 'Контакты');
+  const links = document.querySelectorAll('.footer__socials a');
+  const email = document.querySelector('.footer__email').dataset.copyEmail;
+  const items = [
+    [links[0], 'Написать в Telegram'],
+    [null, 'Скопировать почту'],
+    [links[2], 'LinkedIn'],
+    [links[3], 'Telegram-канал']
+  ];
+  const list = document.createElement('div');
+  panel.append(list);
+  document.body.append(panel);
+  let timer;
+  for (const [source, label] of items) {
+    const row = document.createElement(source ? 'a' : 'button');
+    row.innerHTML = `<span>${label}</span>`;
+    if (source) {
+      row.href = source.href;
+      row.target = '_blank';
+      row.rel = 'noopener noreferrer';
+      row.onclick = dismiss;
+    } else {
+      row.title = email;
+      const status = row.lastElementChild;
+      status.setAttribute('aria-live', 'polite');
+      row.onclick = async () => {
+        const copied = await copyText(email);
+        status.textContent = copied ? 'Почта скопирована' : email;
+        clearTimeout(timer);
+        timer = setTimeout(() => status.textContent = label, 2400);
+      };
+    }
+    list.append(row);
+  }
+
+  let origin, closing;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function dismiss() {
+    if (closing || !panel.open) return;
+    closing = true;
+    panel.classList.remove('is-visible');
+    list.animate([{opacity:1},{opacity:0}], {duration:75, fill:'forwards'});
+    panel.animate([{}, origin], {duration:reduced.matches ? 0 : 210, easing:'ease-in-out'})
+      .onfinish = () => panel.close();
+  }
+  panel.onpointermove = event => {
+    if (event.pointerType !== 'mouse') return;
+    const { top, bottom, left, right } = panel.getBoundingClientRect();
+    if (event.clientY < top || event.clientY > bottom || event.clientX < left || event.clientX > right) dismiss();
+  };
+  panel.oncancel = event => { event.preventDefault(); dismiss(); };
+  panel.onclick = event => {
+    if (event.target !== panel) return;
+    const r = panel.getBoundingClientRect();
+    if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dismiss();
+  };
+  window.addEventListener('resize', dismiss);
+  window.addEventListener('scroll', dismiss, {passive:true});
+  for (const trigger of document.querySelectorAll('.hero__contact, .header__contact, .header__mobile-contact')) {
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.onclick = event => {
+      event.preventDefault();
+      closing = false;
+      const r = trigger.getBoundingClientRect();
+      list.getAnimations().forEach(a => a.cancel());
+      panel.showModal();
+      const w = panel.offsetWidth, h = panel.offsetHeight;
+      const x = Math.max(12, Math.min(innerWidth-w-12, r.left+(r.width-w)/2));
+      const y = Math.max(12, Math.min(innerHeight-h-12, r.top+(r.height-h)/2));
+      panel.style.left = x+'px';
+      panel.style.top = y+'px';
+      panel.classList.add('is-visible');
+      origin = {transform:`translate(${r.left-x}px,${r.top-y}px) scale(${r.width/w},${r.height/h})`, borderRadius:`${h/2}px`};
+      if (reduced.matches) return;
+      panel.animate([origin, {transform:'scale(1.025)',borderRadius:'37px',offset:.73}, {transform:'none',borderRadius:'36px'}],
+        {duration:390,easing:'cubic-bezier(.22,.75,.32,1)'});
+      list.animate([{opacity:0,transform:'translateY(6px)'},{opacity:1,transform:'none'}],
+        {delay:130,duration:190,fill:'backwards'});
+    };
+  }
+}
+mountContacts();

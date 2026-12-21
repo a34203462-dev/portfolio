@@ -180,7 +180,7 @@ export function mountPageMotion() {
   }
 
   const liftTargets = [...document.querySelectorAll(
-    '.site-header, .hero__portrait-row, .hero__contact, .case-card, .about__heading > .symbol, .about__tarot-copy, .tarot, .about__personal-copy, .photos, .footer__dog, .footer__links'
+    '.site-header, .hero__portrait-row, .hero__contact, .case-card, .about__stars > .symbol, .about__tarot-copy, .tarot, .about__personal-copy, .photos, .footer__dog, .footer__links'
   )];
   const liftAnimations = new Map();
   let pageLiftStarted = reduced.matches;
