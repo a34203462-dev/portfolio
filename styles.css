@@ -273,19 +273,3 @@ img { display: block; }
   .hero__copy.is-entering .hero__glyph { opacity: 1; }
   .photo-card:hover { transform: rotate(var(--rotation)); }
 }
-
-.contact-panel {
-  position: fixed; inset: auto; margin: 0; border: 0; padding: 9px;
-  width: min(264px, 100vw - 24px); max-height: calc(100dvh - 24px);
-  background: var(--ink); color: white; border-radius: 22px;
-  transform-origin: top left; box-shadow: 0 12px 35px #0002;
-}
-.contact-panel::backdrop { background: transparent; }
-.contact-panel :is(a,button) {
-  display: flex; align-items: center; gap: 13px; width: 100%; padding: 0 15px;
-  min-height: 46px; border: 0; border-radius: 14px; cursor: pointer;
-  background: transparent; color: inherit; font: 400 16px/1.2 var(--font-body);
-  transition: background .16s;
-}
-.contact-panel :is(a,button):is(:hover,:focus-visible) { background: #ffffff24; }
-.contact-panel svg { flex: none; }

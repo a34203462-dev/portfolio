@@ -27,7 +27,7 @@ function copyWithTextarea(text) {
   }
 }
 
-export async function copyText(text) {
+async function copyText(text) {
   if (navigator.clipboard?.writeText) {
     try {
       await navigator.clipboard.writeText(text);
