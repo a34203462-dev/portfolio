@@ -151,7 +151,7 @@ img { display: block; }
 .tarot__position { position: absolute; display: flex; align-items: center; justify-content: center; }
 .tarot__position--back { width: 198px; height: 258px; left: 99px; top: 66px; }
 .tarot__position--front { width: 187px; height: 254px; left: 6px; top: 0; }
-.photo-card { position: relative; flex: none; transform: rotate(var(--rotation)); border: 3px solid white; overflow: hidden; transition: transform .35s var(--ease), filter .35s var(--ease); }
+.photo-card { position: relative; flex: none; transform: rotate(var(--rotation)); border: 6px solid white; overflow: hidden; transition: transform .35s var(--ease), filter .35s var(--ease); }
 .photo-card:hover { transform: rotate(var(--rotation)) scale(1.06); filter: drop-shadow(0 8px 10px #00000024); }
 .tarot__position:hover, .tarot__position:focus-within, .photos__position:hover { z-index: 3; }
 .tarot__card { width: 136px; height: 228px; border-radius: 30px; }
@@ -249,7 +249,7 @@ img { display: block; }
   .tarot { width: 259px; margin-top: 52px; height: 278.113px; }
   .tarot__position--front { left: 0; width: 160.204px; height: 217.959px; }
   .tarot__position--back { left: 80.31px; top: 56.54px; width: 169.694px; height: 221.573px; }
-  .photo-card { border-width: 2px; }
+  .photo-card { border-width: 4px; }
   .tarot__card { width: 116.726px; height: 195.696px; border-radius: 20px; }
   .tarot__position .tarot__caption { font-size: 12px; line-height: 16px; padding: 10px 12px; width: min(154px, 40vw); max-width: none; box-sizing: border-box; }
   .tarot__position--front .tarot__caption { top: 50%; right: calc(50% + 50vw - 61px - min(154px, 40vw)); }
